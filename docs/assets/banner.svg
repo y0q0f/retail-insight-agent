@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="RetailInsight Data Agent Banner">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 264" width="1200" height="264" role="img" aria-label="RetailInsight Data Agent Banner">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#111318"/>
       <stop offset="55%" stop-color="#161922"/>
       <stop offset="100%" stop-color="#10131A"/>
     </linearGradient>
-    <radialGradient id="glowLeft" cx="18%" cy="22%" r="55%">
+    <radialGradient id="glowLeft" cx="18%" cy="24%" r="55%">
       <stop offset="0%" stop-color="#6366F1" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
     </radialGradient>
@@ -18,51 +18,27 @@
     </pattern>
   </defs>
 
-  <rect x="2" y="2" width="1196" height="316" rx="22" fill="url(#bg)" stroke="#2A2F3D" stroke-width="1.5"/>
-  <rect x="2" y="2" width="1196" height="316" rx="22" fill="url(#grid)"/>
-  <rect x="2" y="2" width="1196" height="316" rx="22" fill="url(#glowLeft)"/>
-  <rect x="2" y="2" width="1196" height="316" rx="22" fill="url(#glowRight)"/>
+  <rect x="2" y="2" width="1196" height="260" rx="22" fill="url(#bg)" stroke="#2A2F3D" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1196" height="260" rx="22" fill="url(#grid)"/>
+  <rect x="2" y="2" width="1196" height="260" rx="22" fill="url(#glowLeft)"/>
+  <rect x="2" y="2" width="1196" height="260" rx="22" fill="url(#glowRight)"/>
 
   <!-- Brand Mark -->
-  <rect x="64" y="64" width="52" height="52" rx="14" fill="#FFFFFF"/>
-  <text x="90" y="100" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" fill="#111318">R</text>
+  <rect x="64" y="54" width="52" height="52" rx="14" fill="#FFFFFF"/>
+  <text x="90" y="90" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" fill="#111318">R</text>
 
   <!-- Status Pill -->
-  <rect x="134" y="75" width="248" height="30" rx="15" fill="#1F2430" stroke="#313849" stroke-width="1"/>
-  <circle cx="152" cy="90" r="4.5" fill="#10B981"/>
-  <text x="166" y="94.5" font-family="ui-sans-serif, system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" font-weight="500" fill="#D1D5DB">Controlled ChatBI · Text-to-DSL</text>
+  <rect x="134" y="65" width="248" height="30" rx="15" fill="#1F2430" stroke="#313849" stroke-width="1"/>
+  <circle cx="152" cy="80" r="4.5" fill="#10B981"/>
+  <text x="166" y="84.5" font-family="ui-sans-serif, system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" font-weight="500" fill="#D1D5DB">Controlled ChatBI · Text-to-DSL</text>
 
   <!-- Main Title -->
-  <text x="64" y="176" font-family="ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="48" font-weight="800" letter-spacing="-1" fill="#F9FAFB">
+  <text x="64" y="164" font-family="ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="48" font-weight="800" letter-spacing="-1" fill="#F9FAFB">
     RetailInsight <tspan font-weight="400" fill="#9CA3AF">Data Agent</tspan>
   </text>
 
   <!-- Subtitle -->
-  <text x="64" y="216" font-family="ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="400" fill="#CBD5E1">
-    面向电商运营分析的可控多轮对话式 Data Agent — 语义层治理 · AST 白名单校验 · 确定性对账 · 分布式限流
+  <text x="64" y="208" font-family="ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5" font-weight="400" fill="#CBD5E1">
+    面向电商运营的多轮对话式 Data Agent｜业务语义管理、SQL 安全执行、结果校验与分布式并发控制
   </text>
-
-  <!-- Bottom Feature Pills -->
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, sans-serif" font-size="12.5" font-weight="600">
-    <rect x="64" y="246" width="142" height="32" rx="8" fill="#1B202C" stroke="#2D3548" stroke-width="1"/>
-    <text x="135" y="266.5" text-anchor="middle" fill="#A5B4FC">YAML Semantic</text>
-
-    <rect x="218" y="246" width="136" height="32" rx="8" fill="#1B202C" stroke="#2D3548" stroke-width="1"/>
-    <text x="286" y="266.5" text-anchor="middle" fill="#6EE7B7">SQLGlot AST</text>
-
-    <rect x="366" y="246" width="132" height="32" rx="8" fill="#1B202C" stroke="#2D3548" stroke-width="1"/>
-    <text x="432" y="266.5" text-anchor="middle" fill="#FDE68A">DuckDB ADS</text>
-
-    <rect x="510" y="246" width="136" height="32" rx="8" fill="#1B202C" stroke="#2D3548" stroke-width="1"/>
-    <text x="578" y="266.5" text-anchor="middle" fill="#93C5FD">LangGraph</text>
-
-    <rect x="658" y="246" width="148" height="32" rx="8" fill="#1B202C" stroke="#2D3548" stroke-width="1"/>
-    <text x="732" y="266.5" text-anchor="middle" fill="#FCA5A5">Decimal(64)</text>
-
-    <rect x="818" y="246" width="144" height="32" rx="8" fill="#1B202C" stroke="#2D3548" stroke-width="1"/>
-    <text x="890" y="266.5" text-anchor="middle" fill="#C4B5FD">Redis + Lua</text>
-
-    <rect x="974" y="246" width="162" height="32" rx="8" fill="#1B202C" stroke="#2D3548" stroke-width="1"/>
-    <text x="1055" y="266.5" text-anchor="middle" fill="#E5E7EB">8-Stage Eval</text>
-  </g>
 </svg>

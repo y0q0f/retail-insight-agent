@@ -2,15 +2,11 @@
 
 <img src="docs/assets/banner.svg" alt="RetailInsight Data Agent Banner" width="100%" />
 
-<br/><br/>
-
-**面向电商运营分析的可控多轮对话式 Data Agent（ChatBI）**
-*YAML 语义契约治理 · 受控 Text-to-DSL · SQLGlot AST 白名单 · DuckDB 分层数仓 · `Decimal(64)` 确定性对账 · Redis 分布式流控*
+<br/>
 
 <p>
   <a href="#核心界面预览">核心界面预览</a> ·
-  <a href="#系统架构与-agent-执行流程">系统架构</a> ·
-  <a href="#核心能力与业务边界">业务覆盖</a> ·
+  <a href="#核心业务与指标体系">核心业务与指标</a> ·
   <a href="#快速开始">快速开始</a> ·
   <a href="#目录结构">目录结构</a>
 </p>
@@ -33,106 +29,66 @@
 
 ## 核心界面预览
 
-> 完整交互录屏：涵盖引导首页 → 经营分析看板 → 自然语言取数 → 多轮上下文继承 → 两期贡献拆解与可视化 → `Decimal` 零误差对账与 SQL 证据 → Excel / PDF 一键导出。
+> 从首页和经营看板，到自然语言查询、多轮追问、销售贡献分析及图表展示，最后演示 SQL 查询结果核对和 Excel/PDF 报告导出。
 
 <div align="center">
   <img src="docs/assets/demo.gif" alt="RetailInsight ChatBI 完整操作演示" width="100%" />
 </div>
 
 <details>
-<summary><b>展开查看全部高清界面截图（7 张原图）</b></summary>
+<summary><b>展开查看全部高清界面截图（12 张原图）</b></summary>
 
 | 引导首页（业务范围与指标口径弹窗） | 经营分析看板（月度 KPI · 趋势 · 异动快捷归因） |
 | :---: | :---: |
 | <img src="docs/assets/01_landing.png" alt="引导首页" width="100%"/> | <img src="docs/assets/02_dashboard.png" alt="经营分析看板" width="100%"/> |
 
-| 自然语言问数 + 执行步骤耗时 | 多轮追问（继承 2018-07 范围并切换 SP 州类目） |
+| 自然语言问数（2018-07 各州商品销售额） | 多轮追问（继承 2018-07 并切换 SP 州类目） |
 | :---: | :---: |
 | <img src="docs/assets/03_nl2dsl_query.png" alt="自然语言查询" width="100%"/> | <img src="docs/assets/04_multiturn_followup.png" alt="多轮追问" width="100%"/> |
 
-| 两期对比与维度贡献拆解（环比卡片 + 正负变化柱状图 + 贡献明细） |
-| :---: |
-| <img src="docs/assets/05_attribution_chart.png" alt="两期贡献拆解与图表" width="100%"/> |
-
-| 查询证据（口径 · 零误差对账 · 参数化 SQL 快照） | 报告交付（Excel 工作簿 / 中文排版 PDF 导出） |
+| 两期贡献拆解（SP 州 6 月 vs 7 月类目拆解） | 指标切换（2018-07 各州单均运费分布） |
 | :---: | :---: |
-| <img src="docs/assets/06_sql_evidence.png" alt="SQL 证据与对账" width="100%"/> | <img src="docs/assets/07_report_export.png" alt="Excel 与 PDF 导出" width="100%"/> |
+| <img src="docs/assets/05_attribution_chart.png" alt="两期贡献拆解与图表" width="100%"/> | <img src="docs/assets/06_freight_metric.png" alt="单均运费查询" width="100%"/> |
+
+| 阈值筛选（2018-07 销售额超过 50,000 BRL 的州） | 占比分析（2018-07 前五名类目集中度分析） |
+| :---: | :---: |
+| <img src="docs/assets/07_threshold_filter.png" alt="阈值筛选" width="100%"/> | <img src="docs/assets/08_share_analysis.png" alt="占比分析" width="100%"/> |
+
+| 同比分析（2017-07 vs 2018-07 商品销售额对比） | 趋势分析（2018 年各月商品销售额折线图） |
+| :---: | :---: |
+| <img src="docs/assets/09_yoy_comparison.png" alt="同比分析" width="100%"/> | <img src="docs/assets/10_trend_line.png" alt="月度趋势折线图" width="100%"/> |
+
+| SQL 查询结果核对（指标口径与参数化 SQL 快照） | 报告交付（Excel 工作簿与 PDF 报告导出） |
+| :---: | :---: |
+| <img src="docs/assets/11_sql_evidence.png" alt="SQL 查询结果核对" width="100%"/> | <img src="docs/assets/12_report_export.png" alt="Excel 与 PDF 报告导出" width="100%"/> |
 
 </details>
 
 ---
 
-## 系统架构与 Agent 执行流程
+## 核心业务与指标体系
 
-### 1. 系统整体架构
+底层基于公开 **Olist 巴西电商历史订单明细**（下单时间覆盖 **`2016-09-15` 至 `2018-08-29`**，统一左闭右开 `[start, end)`，仅统计含商品明细行订单），覆盖 **四大业务类别、10 项注册指标**：
 
-```mermaid
-flowchart TB
-    UI["Streamlit ChatBI 前端 (app/streamlit_app.py)"] --> API["FastAPI 网关 (api/application.py)"]
-
-    subgraph Dist["分布式协调层 · 可选 RETAIL_REDIS_URL"]
-        RL["Redis Lua 滑动窗口限流 · 429"]
-        SLOCK["跨实例会话互斥锁 SET NX PX · 409"]
-        SEM["Redis ZSET 全局并发信号量 · TTL 租约"]
-    end
-
-    API --> RL --> SLOCK --> SEM --> SESS["Sessions 异步调度器 (api/sessions.py)"]
-    SESS --> LG["LangGraph 状态机 + SqliteSaver WAL (agent/workflow.py)"]
-
-    subgraph Plan["双模式规划与执行门控"]
-        GATE["CallGate · BoundedSemaphore + 守护线程超时门控"]
-        LP["LocalChatPlanner · 本地规则基线"]
-        MP["ProviderPlanner · OpenAI-compatible / Qwen"]
-    end
-
-    LG --> GATE
-    GATE --> LP
-    GATE --> MP
-    LG -.->|"非交互短路径"| RET["检索模块 · BM25 + 可选 MiniLM / Chroma RRF"]
-
-    subgraph Engine["受控查询与确定性交付"]
-        COMP["参数化 SQL 编译 (query/compiler.py)"]
-        AST["SQLGlot AST 节点白名单 (query/sql_validator.py)"]
-        DDB["锁定只读 DuckDB ADS 视图 · Timer 中断 + 字节截断"]
-        CALC["Decimal(64) 两期对比与全量对账 (analysis/service.py)"]
-        OUT["Plotly 图表 · OpenPyXL · ReportLab PDF"]
-    end
-
-    LG --> COMP --> AST --> DDB --> CALC --> OUT
-```
-
-### 2. Agent 工作流与安全门禁流转
-
-```mermaid
-flowchart LR
-    IN(["用户输入"]) --> P1["parse_request<br/>恢复 Checkpointer / 确认状态"]
-    P1 --> P2["classify_task<br/>Intent 分类"]
-    P2 --> P3["merge_context<br/>槽位校验 · 实体对齐 · 路由分发"]
-
-    P3 -->|"short · 非交互"| R1["retrieve_context<br/>BM25 / RRF 召回"] --> Q1["build_query_plan"]
-    P3 -->|"short · 交互"| Q1
-    Q1 --> Q2["validate_plan<br/>编译 + AST 校验"] --> EX["CallGate 工具执行循环<br/>Query / Analyze / Chart / Report"]
-
-    P3 -->|"multi"| T1["build_task_plan<br/>TaskPlan DAG"] --> T2["validate_task_plan<br/>依赖与粒度核验"] --> EX
-    P3 -->|"definition"| D1["prepare_definition<br/>零 SQL 读取 YAML 口径"] --> EX
-    P3 -->|"clarify / reset"| END(["compose_response<br/>写回检查点 · 返回结果/澄清"])
-
-    EX -->|"Execution Failed 且 retry < max_repairs"| REP["repair_query"] --> EX
-    EX --> END
-```
-
----
-
-## 核心能力与业务边界
-
-底层基于公开 **Olist 巴西电商历史订单明细**（已送达订单下单时间覆盖 **`2016-09-15` 至 `2018-08-29`**，统一左闭右开 `[start, end)`，仅统计含商品明细行订单）：
-
-| 主题分类 | 注册指标（`config/metrics/*.yaml`） | 支持维度与分析能力 |
+| 业务类别 | 指标 | 计算口径 |
 | :--- | :--- | :--- |
-| **销售规模** | `item_sales_amount`（商品销售额，不含运费）、`gross_gmv`（含运费成交额）、`sold_item_count`（已售商品件数） | 维度：`customer_state`、`seller_state`、`product_category`、`seller_id`、`order_month`（≤2 年）、`order_year`<br>支持两期对比 + 全量对账维度贡献拆解 |
-| **订单与客户** | `completed_order_count`（已送达去重订单数）、`canceled_order_count`（取消订单数）、`completed_customer_count`（已送达去重买家数） | 订单数按 `order_id` 去重且支持 `customer_state` 贡献拆解；去重买家数支持全国或按买家州汇总，**禁止跨州加总或做贡献拆解** |
-| **客单与履约** | `item_sales_aov`（商品销售客单价）、`freight_amount`（运费总额）、`freight_per_order`（单均运费）、`freight_ratio`（运费占比） | 运费总额支持 4 维度贡献拆解；客单价、单均运费、运费占比为**非可加比率指标，仅支持总体对比** |
-| **明确拦截范围** | — | 支付方式/实付金额、净利率/毛利、库存周转、商品评分、送达时长、按单品 SKU 拆分、相对时间（如“上个月/今年”）、未来预测；贡献率仅作描述性拆解，**不宣称因果归因** |
+| **商品销售** | 商品销售额 `item_sales_amount`<br>含运费成交额 `gross_gmv`<br>商品件数 `sold_item_count` | 统计已送达订单。商品销售额按商品价格汇总，不含运费；含运费成交额为商品价格与运费之和；商品件数按订单商品明细行统计。 |
+| **订单与客户** | 已送达订单数 `completed_order_count`<br>取消订单数 `canceled_order_count`<br>买家数 `completed_customer_count` | 订单数按订单 ID 去重；买家数按买家唯一 ID 去重。 |
+| **客单价** | 商品销售客单价 `item_sales_aov` | 商品销售额除以已送达订单数。 |
+| **履约运费** | 运费总额 `freight_amount`<br>单均运费 `freight_per_order`<br>运费占比 `freight_ratio` | 运费总额为运费汇总；单均运费为运费总额除以已送达订单数；运费占比为运费总额占含运费成交额的比例。 |
+
+### 支持的分析场景
+
+| 分析类型 | 支持能力 |
+| :--- | :--- |
+| **基础数据查询** | 支持按时间、地区、商品类目及卖家等维度查询销售额、订单数、买家数、商品件数和运费等指标。 |
+| **多维度分析** | 支持多维分组、条件筛选、多值筛选、排除筛选及 Top-N 排名，可按指定条件查看不同业务维度的数据表现。 |
+| **指标分析** | 支持商品销售额、含运费成交额、客单价、订单量及运费等指标切换，以及阈值筛选和销售占比分析。 |
+| **时间对比分析** | 支持同比、环比、年度波动分析及月度趋势分析，观察不同时间段的业务变化。 |
+| **业务贡献分析** | 支持对不同地区、商品类目及卖家的指标变化进行贡献拆解，并通过汇总对账核验计算结果。 |
+| **业务知识问答** | 支持查询指标定义、统计口径及业务规则，帮助用户理解指标含义和计算方式。 |
+| **综合分析与报告** | 支持组合查询、指标对比、贡献拆解和图表生成，并提供 Excel/PDF 分析结果导出。 |
+| **查询交互与安全控制** | 支持多轮对话、查询条件继承、缺失条件追问及不支持指标的安全拒绝，减少错误查询。 |
 
 ---
 
