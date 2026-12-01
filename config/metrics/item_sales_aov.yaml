@@ -1,0 +1,15 @@
+metric_id: item_sales_aov
+display_name: 商品销售客单价
+description: 同一范围内的商品销售额除以已送达去重订单数。
+compiler_key: item_sales_per_order
+source_model: dwd.fact_order_items
+time_column: order_purchase_timestamp
+default_filters: {order_status: delivered}
+allowed_dimensions: [customer_state, seller_state, product_category, seller_id]
+contribution_dimensions: []
+related_models: {}
+unit: BRL/order
+caveats: [零分母返回 NULL, 计算更大范围时重新计算分子和分母]
+aliases: [客单价, 商品订单均额, 平均订单商品金额, 平均每单商品金额, AOV, average order value]
+version: 1
+sources: [docs/project-plan/11_DATASET_AND_DATA_CONTRACT.md, docs/data_dictionary.md]

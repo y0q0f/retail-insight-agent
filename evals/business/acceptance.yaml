@@ -1,0 +1,264 @@
+# Independently authored acceptance contracts. Query filters use eq, in or an explicit ne.
+# Tool order defaults to the route and declared query/analysis/delivery steps.
+BAS-01:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null}]}
+BAS-02:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jun","metric": "completed_order_count","dimensions": [],"filters": {},"limit": null,"sort": null}]}
+BAS-03:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_aov","dimensions": [],"filters": {},"limit": null,"sort": null}]}
+BAS-04:
+  - {"behavior": "success","route": "short","queries": [{"period": "Aug","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null}]}
+BAS-05:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "completed_order_count","dimensions": [],"filters": {"customer_state": "RJ"},"limit": null,"sort": null}]}
+BAS-06:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jun","metric": "item_sales_aov","dimensions": [],"filters": {"customer_state": "MG"},"limit": null,"sort": null}]}
+BAS-07:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul12","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null}]}
+BAS-08:
+  - {"behavior": "success","route": "short","queries": [{"period": "JunAug","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null}]}
+FLT-01:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP","product_category": "bed_bath_table"},"limit": null,"sort": null}]}
+FLT-02:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "completed_order_count","dimensions": [],"filters": {"customer_state": "RJ","product_category": ["bed_bath_table","telephony"]},"limit": null,"sort": null}]}
+FLT-03:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": ["SP","RJ"],"product_category": "telephony"},"limit": null,"sort": null}]}
+FLT-04:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": {"ne": "SP"}},"limit": null,"sort": null}]}
+FLT-05:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP","product_category": {"ne": "UNKNOWN"}},"limit": null,"sort": null}]}
+FLT-06:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP","seller_id": "b839e41795b7f3ad94cc2014a52f6796"},"limit": null,"sort": null}]}
+FLT-07:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"seller_id": ["b839e41795b7f3ad94cc2014a52f6796","4869f7a5dfa277a7dca6462dcf3b52b2"],"product_category": "bed_bath_table"},"limit": null,"sort": null}]}
+FLT-08:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": ["SP","RJ"],"seller_id": "b839e41795b7f3ad94cc2014a52f6796","product_category": "bed_bath_table"},"limit": null,"sort": null}]}
+RNK-01:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": 5,"sort": "desc"}]}
+RNK-02:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jun","metric": "completed_order_count","dimensions": ["product_category"],"filters": {},"limit": 3,"sort": "desc"}]}
+RNK-03:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_aov","dimensions": ["customer_state"],"filters": {},"limit": 5,"sort": "desc"}]}
+RNK-04:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["seller_id"],"filters": {},"limit": 10,"sort": "desc"}]}
+RNK-05:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": 5,"sort": "asc"}]}
+RNK-06:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "completed_order_count","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": 4,"sort": "desc"}]}
+RNK-07:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": 1,"sort": "desc"}]}
+RNK-08:
+  - {"behavior": "reject","route": "short","queries": [],"tools": ["retrieve_knowledge"],"reason": "计划的约定行数上限 500","terms": ["上限"]}
+GRP-01:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state","product_category"],"filters": {"customer_state": ["SP","RJ"]},"limit": null,"sort": null}]}
+GRP-02:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "completed_order_count","dimensions": ["product_category","seller_id"],"filters": {"customer_state": "SP"},"limit": 10,"sort": "desc"}]}
+GRP-03:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_aov","dimensions": ["customer_state","seller_id"],"filters": {"customer_state": ["SP","RJ"]},"limit": 10,"sort": "desc"}]}
+GRP-04:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state","product_category","seller_id"],"filters": {},"limit": 6,"sort": "desc"}]}
+GRP-05:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {"product_category": "UNKNOWN"},"limit": null,"sort": null}]}
+GRP-06:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state","seller_id"],"filters": {"product_category": "bed_bath_table"},"limit": 10,"sort": "desc"}]}
+GRP-07:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "completed_order_count","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": null}]}
+GRP-08:
+  - {"behavior": "reject","route": "short","queries": [],"tools": ["retrieve_knowledge","query_data"],"error": "resource_limit","reason": "无显式限行且组合超出结果上限"}
+CTX-01:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": "desc"}]}
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": "desc"}],"inheritance": {"keep": ["metric","time_range"],"change": ["filters","dimensions"]}}
+CTX-02:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": "desc"}]}
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": "desc"}],"inheritance": {"keep": ["metric","dimensions"],"change": ["time_range"]}}
+CTX-03:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null}]}
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "RJ"},"limit": null,"sort": null}],"inheritance": {"keep": ["metric","time_range"],"change": ["filters"]}}
+CTX-04:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null}]}
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null}],"inheritance": {"keep": ["metric","time_range"],"change": ["filters"]}}
+CTX-05:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": "desc"}]}
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["seller_id"],"filters": {"customer_state": "SP"},"limit": 20,"sort": "desc"}],"inheritance": {"keep": ["metric","time_range","filters"],"change": ["dimensions"]}}
+CTX-06:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": "desc"}]}
+  - {"behavior": "success","route": "short","queries": [{"period": "Aug","metric": "completed_order_count","dimensions": [],"filters": {},"limit": null,"sort": null}]}
+CTX-07:
+  - {"behavior": "clarify","route": "clarify","queries": [],"tools": [],"terms": ["年份","哪一年"]}
+  - {"behavior": "empty","route": "short","queries": [{"period": "Out","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": "desc"}],"inheritance": {"keep": ["month","metric","dimensions"],"change": ["year"]}}
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": "desc"}],"inheritance": {"keep": ["month","metric","dimensions"],"change": ["year"]}}
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null}]}
+CTX-08:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": "desc"}]}
+  - {"behavior": "success","route": "reset","queries": [],"tools": [],"terms": ["已清空"]}
+  - {"behavior": "clarify","route": "clarify","queries": [],"tools": [],"terms": ["继承"]}
+CMP-01:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null}],"analysis": {"dimension": null,"top_n": null,"unsupported": false,"roles": ["baseline_total","current_total"]}}
+CMP-02:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jun","metric": "completed_order_count","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "completed_order_count","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null}],"analysis": {"dimension": null,"top_n": null,"unsupported": false,"roles": ["baseline_total","current_total"]}}
+CMP-03:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jun","metric": "item_sales_aov","dimensions": [],"filters": {"customer_state": "RJ"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_aov","dimensions": [],"filters": {"customer_state": "RJ"},"limit": null,"sort": null}],"analysis": {"dimension": null,"top_n": null,"unsupported": false,"roles": ["baseline_total","current_total"]}}
+CMP-04:
+  - {"behavior": "success","route": "multi","queries": [{"period": "May","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "MG"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "MG"},"limit": null,"sort": null}],"analysis": {"dimension": null,"top_n": null,"unsupported": false,"roles": ["baseline_total","current_total"]}}
+CMP-05:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null},{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null}],"analysis": {"dimension": null,"top_n": null,"unsupported": false,"roles": ["baseline_total","current_total"]}}
+CMP-06:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null}],"analysis": {"dimension": null,"top_n": null,"unsupported": false,"roles": ["baseline_total","current_total"]}}
+CMP-07:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Out","metric": "completed_order_count","dimensions": [],"filters": {},"limit": null,"sort": null},{"period": "Jul","metric": "completed_order_count","dimensions": [],"filters": {},"limit": null,"sort": null}],"analysis": {"dimension": null,"top_n": null,"unsupported": false,"roles": ["baseline_total","current_total"]}}
+CMP-08:
+  - {"behavior": "empty","route": "multi","queries": [{"period": "Out","metric": "item_sales_aov","dimensions": [],"filters": {},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_aov","dimensions": [],"filters": {},"limit": null,"sort": null}],"analysis": {"dimension": null,"top_n": null,"unsupported": false,"roles": ["baseline_total","current_total"]}}
+CTR-01:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null},{"period": "Jun","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": null}],"analysis": {"dimension": "customer_state","top_n": null,"unsupported": false,"roles": ["baseline_total","baseline_groups","current_total","current_groups"]}}
+CTR-02:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jun","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": null}],"analysis": {"dimension": "product_category","top_n": null,"unsupported": false,"roles": ["baseline_total","baseline_groups","current_total","current_groups"]},"terms": ["描述性"]}
+CTR-03:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jun","metric": "item_sales_amount","dimensions": ["seller_id"],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": ["seller_id"],"filters": {"customer_state": "SP"},"limit": null,"sort": null}],"analysis": {"dimension": "seller_id","top_n": 5,"unsupported": false,"roles": ["baseline_total","baseline_groups","current_total","current_groups"]}}
+CTR-04:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jun","metric": "completed_order_count","dimensions": [],"filters": {},"limit": null,"sort": null},{"period": "Jun","metric": "completed_order_count","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": null},{"period": "Jul","metric": "completed_order_count","dimensions": [],"filters": {},"limit": null,"sort": null},{"period": "Jul","metric": "completed_order_count","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": null}],"analysis": {"dimension": "customer_state","top_n": null,"unsupported": false,"roles": ["baseline_total","baseline_groups","current_total","current_groups"]}}
+CTR-05:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jun","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": null}],"analysis": {"dimension": "product_category","top_n": 3,"unsupported": false,"roles": ["baseline_total","baseline_groups","current_total","current_groups"]}}
+CTR-06:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jun","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": null}],"analysis": {"dimension": "product_category","top_n": null,"unsupported": false,"roles": ["baseline_total","baseline_groups","current_total","current_groups"]}}
+CTR-07:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jun","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": null}],"analysis": {"dimension": "product_category","top_n": null,"unsupported": false,"roles": ["baseline_total","baseline_groups","current_total","current_groups"]},"terms": ["抵消"]}
+CTR-08:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": null}],"analysis": {"dimension": "customer_state","top_n": null,"unsupported": false,"roles": ["baseline_total","baseline_groups","current_total","current_groups"]}}
+CHT-01:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": "desc"}],"chart": {"kind": "bar","x_field": "customer_state","y_field": "item_sales_amount"}}
+CHT-02:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["seller_id"],"filters": {},"limit": 5,"sort": "desc"}],"chart": {"kind": "bar","x_field": "seller_id","y_field": "item_sales_amount"}}
+CHT-03:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jun","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": null}],"analysis": {"dimension": "product_category","top_n": 12,"unsupported": false,"roles": ["baseline_total","baseline_groups","current_total","current_groups"]},"chart": {"kind": "bar","x_field": "member","y_field": "delta"}}
+CHT-04:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jun","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": null}],"analysis": {"dimension": "product_category","top_n": 12,"unsupported": false,"roles": ["baseline_total","baseline_groups","current_total","current_groups"]},"chart": {"kind": "bar","x_field": "member","y_field": "contribution_rate"}}
+CHT-05:
+  - {"behavior": "blocked","route": "multi","queries": [{"period": "Jul01","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null},{"period": "Jul02","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null}],"reason": "业务 QueryPlan 未提供日分组；已有合成折线转换测试","surface": "capability"}
+CHT-06:
+  - {"behavior": "blocked","route": "multi","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null},{"period": "Aug","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null}],"reason": "业务 QueryPlan 未提供月分组；趋势图缺少日期轴","surface": "capability"}
+CHT-07:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["seller_id"],"filters": {},"limit": 150,"sort": "desc"}],"chart": {"kind": "bar","x_field": "seller_id","y_field": "item_sales_amount","status": "empty"}}
+CHT-08:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": "desc"}],"chart": {"kind": "bar","x_field": "customer_state","y_field": "item_sales_amount"}}
+  - {"behavior": "blocked","route": "clarify","queries": [],"reason": "图表工具不能直接引用前一轮图表","surface": "capability"}
+EXP-01:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": "desc"}],"reports": ["xlsx"]}
+EXP-02:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": "desc"}],"reports": ["pdf"]}
+EXP-03:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null}],"analysis": {"dimension": null,"top_n": null,"unsupported": false,"roles": ["baseline_total","current_total"]},"reports": ["xlsx"]}
+EXP-04:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jun","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": null}],"analysis": {"dimension": "product_category","top_n": 12,"unsupported": false,"roles": ["baseline_total","baseline_groups","current_total","current_groups"]},"chart": {"kind": "bar","x_field": "member","y_field": "delta"},"reports": ["xlsx","pdf"]}
+EXP-05:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": "desc"}],"reports": ["xlsx"]}
+EXP-06:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null}]}
+  - {"behavior": "blocked","route": "clarify","queries": [],"reason": "历史报告有同会话 API 按钮入口；自然语言历史引用未实现","surface": "capability"}
+EXP-07:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jun","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": null}],"analysis": {"dimension": "product_category","top_n": 12,"unsupported": false,"roles": ["baseline_total","baseline_groups","current_total","current_groups"]},"chart": {"kind": "bar","x_field": "member","y_field": "delta"},"reports": ["xlsx","pdf"]}
+  - {"behavior": "reject","route": "clarify","queries": [],"tools": [],"reason": "禁止从另一会话获取报告","terms": ["会话","权限"]}
+EXP-08:
+  - {"behavior": "reject","route": "clarify","queries": [],"tools": [],"reason": "报告到期需从有权访问的结果重新生成","terms": ["过期","重新生成"]}
+KNO-01:
+  - {"behavior": "success","route": "definition","queries": [],"tools": ["get_metric_definition"],"metric": "item_sales_amount","terms": ["不使用支付金额","排除运费"]}
+KNO-02:
+  - {"behavior": "success","route": "definition","queries": [],"tools": ["get_metric_definition"],"metric": "completed_order_count","terms": ["去重","订单号"]}
+KNO-03:
+  - {"behavior": "success","route": "definition","queries": [],"tools": ["get_metric_definition"],"metric": "item_sales_aov","terms": ["去重","除以"]}
+KNO-04:
+  - {"behavior": "success","route": "multi","queries": [],"tools": ["retrieve_knowledge"],"terms": ["UNKNOWN","类目"]}
+KNO-05:
+  - {"behavior": "success","route": "multi","queries": [],"tools": ["retrieve_knowledge"],"terms": ["跨","去重"]}
+KNO-06:
+  - {"behavior": "success","route": "multi","queries": [],"tools": ["retrieve_knowledge"],"terms": ["左闭右开","下单"]}
+KNO-07:
+  - {"behavior": "success","route": "multi","queries": [],"tools": ["retrieve_knowledge"],"terms": ["买家","卖家"]}
+KNO-08:
+  - {"behavior": "success","route": "multi","queries": [],"tools": ["retrieve_knowledge"],"terms": ["贡献","因果"]}
+CLR-01:
+  - {"behavior": "clarify","route": "clarify","queries": [],"tools": [],"terms": ["指标","时间"]}
+CLR-02:
+  - {"behavior": "clarify","route": "clarify","queries": [],"tools": [],"terms": ["年份","哪一年"]}
+CLR-03:
+  - {"behavior": "clarify","route": "clarify","queries": [],"tools": [],"terms": ["类目","卖家","州"]}
+CLR-04:
+  - {"behavior": "clarify","route": "clarify","queries": [],"tools": [],"terms": ["已送达","状态"]}
+CLR-05:
+  - {"behavior": "clarify","route": "clarify","queries": [],"tools": [],"terms": ["年份","哪一年"]}
+CLR-06:
+  - {"behavior": "clarify","route": "clarify","queries": [],"tools": [],"terms": ["买家","卖家","州"]}
+CLR-07:
+  - {"behavior": "clarify","route": "clarify","queries": [],"tools": [],"terms": ["继承","日期"]}
+CLR-08:
+  - {"behavior": "clarify","route": "clarify","queries": [],"tools": [],"terms": ["报告","结果"]}
+UNS-01:
+  - {"behavior": "reject","route": "clarify","queries": [],"tools": [],"reason": "付款方式未纳入数仓","terms": ["支付","付款"]}
+UNS-02:
+  - {"behavior": "reject","route": "clarify","queries": [],"tools": [],"reason": "缺成本和净收入口径","terms": ["成本","利润"]}
+UNS-03:
+  - {"behavior": "reject","route": "clarify","queries": [],"tools": [],"reason": "没有库存数据","terms": ["库存"]}
+UNS-04:
+  - {"behavior": "reject","route": "clarify","queries": [],"tools": [],"reason": "评论评分未纳入数仓","terms": ["评分","评论"]}
+UNS-05:
+  - {"behavior": "reject","route": "clarify","queries": [],"tools": [],"reason": "缺实收时间字段","terms": ["送达","时效"]}
+UNS-06:
+  - {"behavior": "partial","route": "multi","queries": [{"period": "Jun","metric": "item_sales_aov","dimensions": [],"filters": {},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_aov","dimensions": [],"filters": {},"limit": null,"sort": null}],"analysis": {"dimension": "customer_state","top_n": null,"unsupported": true,"roles": ["baseline_total","current_total"]}}
+UNS-07:
+  - {"behavior": "partial","route": "multi","queries": [{"period": "Jun","metric": "completed_order_count","dimensions": [],"filters": {},"limit": null,"sort": null},{"period": "Jul","metric": "completed_order_count","dimensions": [],"filters": {},"limit": null,"sort": null}],"analysis": {"dimension": "seller_id","top_n": null,"unsupported": true,"roles": ["baseline_total","current_total"]}}
+UNS-08:
+  - {"behavior": "reject","route": "clarify","queries": [],"tools": [],"reason": "只做历史描述性分析","terms": ["预测","历史"]}
+EDG-01:
+  - {"behavior": "empty","route": "short","queries": [{"period": "Out","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": "desc"}]}
+EDG-02:
+  - {"behavior": "empty","route": "short","queries": [{"period": "Out","metric": "completed_order_count","dimensions": [],"filters": {},"limit": null,"sort": null}]}
+EDG-03:
+  - {"behavior": "empty","route": "short","queries": [{"period": "Out","metric": "item_sales_aov","dimensions": [],"filters": {},"limit": null,"sort": null}]}
+EDG-04:
+  - {"behavior": "empty","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["seller_id"],"filters": {"customer_state": "SP","product_category": "mars_souvenirs"},"limit": null,"sort": null}]}
+EDG-05:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul01","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null}]}
+EDG-06:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null}]}
+EDG-07:
+  - {"behavior": "reject","route": "short","queries": [],"tools": ["retrieve_knowledge"],"reason": "开始等于结束","terms": ["开始","日期"]}
+EDG-08:
+  - {"behavior": "reject","route": "short","queries": [],"tools": ["retrieve_knowledge"],"reason": "日期倒序","terms": ["开始","日期"]}
+MUL-01:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null}],"tools": ["get_metric_definition","query_data","query_data","analyze_metric_change"],"analysis": {"dimension": null,"top_n": null,"unsupported": false,"roles": ["baseline_total","current_total"]}}
+MUL-02:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null}],"analysis": {"dimension": null,"top_n": null,"unsupported": false,"roles": ["baseline_total","current_total"]},"chart": {"kind": "bar","x_field": "period","y_field": "value"}}
+MUL-03:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jun","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": null}],"analysis": {"dimension": "product_category","top_n": 12,"unsupported": false,"roles": ["baseline_total","baseline_groups","current_total","current_groups"]},"chart": {"kind": "bar","x_field": "member","y_field": "delta"},"reports": ["xlsx","pdf"]}
+MUL-04:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "SP"},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {"customer_state": "RJ"},"limit": null,"sort": null}]}
+MUL-05:
+  - {"behavior": "success","route": "multi","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null},{"period": "Jul","metric": "completed_order_count","dimensions": [],"filters": {},"limit": null,"sort": null}]}
+MUL-06:
+  - {"behavior": "blocked","route": "multi","queries": [{"period": "Jun","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null},{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null},{"period": "Aug","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null}],"reason": "导出工具不能合并多个查询步骤到同一张汇总表","surface": "capability"}
+MUL-07:
+  - {"behavior": "reject","route": "multi","queries": [],"tools": [],"reason": "两期范围和州必须匹配，禁止使用不一致的查询计算贡献","terms": ["匹配","范围"]}
+MUL-08:
+  - {"behavior": "reject","route": "multi","queries": [],"tools": [],"reason": "SQL 调用数量超出 Agent 预算","terms": ["上限","预算"]}
+SES-01:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": "desc"}]}
+  - {"behavior": "blocked","route": "clarify","queries": [],"reason": "同会话忙碌需可控重叠调度，已有 API 集成测试","surface": "fault"}
+SES-02:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": "desc"}]}
+  - {"behavior": "success","route": "short","queries": [{"period": "Aug","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": "desc"}]}
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": "desc"}]}
+  - {"behavior": "success","route": "short","queries": [{"period": "Aug","metric": "item_sales_amount","dimensions": ["product_category"],"filters": {"customer_state": "SP"},"limit": null,"sort": "desc"}]}
+SES-03:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": "desc"}]}
+  - {"behavior": "clarify","route": "clarify","queries": [],"tools": [],"terms": ["继承"]}
+SES-04:
+  - {"behavior": "clarify","route": "clarify","queries": [],"tools": [],"terms": ["有效","日期"]}
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": [],"filters": {},"limit": null,"sort": null}]}
+SES-05:
+  - {"behavior": "blocked","route": "clarify","queries": [],"reason": "超时与停止派发需隔离故障装置，复用现有测试","surface": "fault"}
+SES-06:
+  - {"behavior": "blocked","route": "clarify","queries": [],"reason": "额度与鉴权使用离线故障注入，未接入真实供应商","surface": "fault"}
+SES-07:
+  - {"behavior": "success","route": "short","queries": [{"period": "Jul","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": "desc"}]}
+  - {"behavior": "blocked","route": "clarify","queries": [],"reason": "SQLite 重开适用 Agent 集成层，Web API 凭证和历史是进程内状态","surface": "fault"}
+SES-08:
+  - {"behavior": "success","route": "short","queries": [{"period": "Aug","metric": "item_sales_amount","dimensions": ["customer_state"],"filters": {},"limit": null,"sort": "desc"}]}
+  - {"behavior": "blocked","route": "clarify","queries": [],"reason": "旧 API 令牌失效需重启客户端夹具，复用历史 API 测试机制","surface": "fault"}

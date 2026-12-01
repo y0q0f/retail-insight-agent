@@ -1,0 +1,19 @@
+metric_id: item_sales_amount
+display_name: 商品销售额
+description: 按下单时间统计已送达订单的商品行价格之和（计算销售额时排除运费 freight_value）。
+compiler_key: sum_item_price
+source_model: dwd.fact_order_items
+time_column: order_purchase_timestamp
+default_filters: {order_status: delivered}
+allowed_dimensions: [customer_state, seller_state, product_category, seller_id]
+contribution_dimensions: [customer_state, seller_state, product_category, seller_id]
+related_models:
+  ads.ads_sales_daily: [order_date, item_sales_amount]
+  ads.ads_sales_by_state: [order_date, customer_state, item_sales_amount]
+  ads.ads_sales_by_category: [order_date, product_category, item_sales_amount]
+  ads.ads_sales_by_seller: [order_date, seller_id, item_sales_amount]
+unit: BRL
+caveats: [排除运费 freight_value 且不使用支付金额, 日期采用左闭右开区间]
+aliases: [销售额, 商品金额, 商品销售收入, item sales, sales amount]
+version: 1
+sources: [docs/project-plan/11_DATASET_AND_DATA_CONTRACT.md, docs/data_dictionary.md]

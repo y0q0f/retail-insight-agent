@@ -1,0 +1,33 @@
+- example_id: sales_by_state
+  question: 2018 年 7 月商品销售额最高的五个买家州是哪些？
+  tables: [ads.ads_sales_by_state]
+  underlying_tables: [dws.sales_by_state]
+  scope: 按整日和买家州聚合，按销售额降序取前五。
+  expected_columns: [customer_state, item_sales_amount]
+  query_plan:
+    metric_id: item_sales_amount
+    dimensions: [customer_state]
+    time_range: {start: "2018-07-01", end: "2018-08-01"}
+    order_by: {field: item_sales_amount, direction: desc}
+    limit: 5
+  sources: [config/metrics/item_sales_amount.yaml, docs/data_dictionary.md]
+- example_id: orders_by_category
+  question: 2018 年 7 月各商品类目的已送达订单数是多少？
+  tables: [dwd.fact_order_items]
+  scope: 在每个商品类目内按订单号去重，保留 UNKNOWN。
+  expected_columns: [product_category, completed_order_count]
+  query_plan:
+    metric_id: completed_order_count
+    dimensions: [product_category]
+    time_range: {start: "2018-07-01", end: "2018-08-01"}
+  sources: [config/metrics/completed_order_count.yaml, docs/data_dictionary.md]
+- example_id: item_sales_aov
+  question: 2018 年 7 月的平均每单商品金额是多少？
+  tables: [dwd.fact_order_items]
+  scope: 全部商品行范围，按去重订单数计算，零分母返回 NULL。
+  expected_columns: [item_sales_aov]
+  query_plan:
+    metric_id: item_sales_aov
+    dimensions: []
+    time_range: {start: "2018-07-01", end: "2018-08-01"}
+  sources: [config/metrics/item_sales_aov.yaml, docs/data_dictionary.md]

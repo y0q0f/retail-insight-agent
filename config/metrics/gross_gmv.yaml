@@ -1,0 +1,15 @@
+metric_id: gross_gmv
+display_name: 含运费成交额
+description: 按下单时间统计已送达订单的商品价格与运费之和（含运费 GMV）。
+compiler_key: sum_gross_gmv
+source_model: dwd.fact_order_items
+time_column: order_purchase_timestamp
+default_filters: {order_status: delivered}
+allowed_dimensions: [customer_state, seller_state, product_category, seller_id]
+contribution_dimensions: [customer_state, seller_state, product_category, seller_id]
+related_models: {}
+unit: BRL
+caveats: [包含商品价格与运费两项之和, 日期采用左闭右开区间]
+aliases: [含运费成交额, 含运费销售额, 含运总额, 含运费GMV, 总GMV, gross gmv]
+version: 1
+sources: [docs/project-plan/11_DATASET_AND_DATA_CONTRACT.md, docs/data_dictionary.md]

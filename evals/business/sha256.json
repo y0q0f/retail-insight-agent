@@ -1,0 +1,10 @@
+{
+  "oracle_sha256": "f76a6d22d5c4888758b5c2c3798c9a8c14ab65fdea763ab1b427d4454fdb5cf4",
+  "sha256": {
+    "acceptance.yaml": "7a07b85a91f7ba448c2a1299d7b007c4f42b82a1347e89b3d993d3c74d6b3274",
+    "manifest.json": "6094a28304e6e7a028821301172089c6bdcff0f386228c03a38a6678b07d9caa",
+    "questions.yaml": "c976d4adbad5ef3870c005241db6aa1f9a26969123228b90e01ecad94adc68e1",
+    "reference_rules.yaml": "b8eb9ffa6a748a649625b4a7a07f927a61a01c2fbfddd2c5c00f5402c324f072"
+  },
+  "version": "retailinsight-business-v0.1.0"
+}

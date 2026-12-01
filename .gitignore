@@ -1,0 +1,51 @@
+# 环境变量
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# 数据及数据库
+data/raw/
+data/ods/
+data/mart/
+data/vector/
+data/state/
+data/logs/
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.wal.lock
+*.init.lock
+.build.lock
+
+# 日志
+*.log
+
+# Phase 01 build outputs and temporary files
+data/warehouse/
+docs/.profile-*/
+
+# Local data copied into the source tree and model snapshots
+/src/retail_insight_agent/data/raw/
+/data/models/
+
+# Generated report artifacts
+outputs/
+/outputs/reports/
+
+# Local-only workflow notes & scratch smoke script
+/AGENTS.md
+/src/retail_insight_agent/test_qwen_api.py

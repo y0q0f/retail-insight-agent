@@ -1,0 +1,16 @@
+metric_id: completed_customer_count
+display_name: 已送达去重买家数
+description: 按下单时间，在指定买家州和期间内，对有商品行的已送达订单按 customer_unique_id 去重计数。
+compiler_key: count_distinct_customer
+source_model: dwd.fact_order_items
+time_column: order_purchase_timestamp
+default_filters: {order_status: delivered}
+allowed_dimensions: [customer_state]
+related_models:
+  ods.orders: [order_id, customer_id, order_purchase_timestamp, order_status]
+  ods.customers: [customer_id, customer_unique_id, customer_state]
+unit: customers
+caveats: [统计有已送达交易的买家而非注册客户, 同一买家可能出现在多个州或期间且分组计数不可直接相加]
+aliases: [客户数, 客户数量, 买家数, 买家数量, 去重客户, 独立买家, 多少个客户, 多少位买家, distinct customers]
+version: 1
+sources: [docs/project-plan/11_DATASET_AND_DATA_CONTRACT.md, docs/data_dictionary.md]

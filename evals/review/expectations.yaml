@@ -1,0 +1,140 @@
+# Human review of each turn's business scope. Dates are [start, end).
+# Query entries: [step, metric, period, dimensions, filters, limit].
+# A populated limit means descending metric order, with dimensions ascending for ties.
+periods:
+  May: ['2018-05-01', '2018-06-01']
+  Jun: ['2018-06-01', '2018-07-01']
+  Jul: ['2018-07-01', '2018-08-01']
+  Aug: ['2018-08-01', '2018-09-01']
+cases:
+  basic-01:
+    - {intent: simple_query, route: short, status: success, queries: [[query, item_sales_amount, Jul, [], {}, null]]}
+  basic-02:
+    - {intent: simple_query, route: short, status: success, queries: [[query, completed_order_count, Jun, [], {}, null]]}
+  basic-03:
+    - {intent: simple_query, route: short, status: success, queries: [[query, item_sales_aov, Jul, [], {customer_state: SP}, null]]}
+  basic-04:
+    - {intent: simple_query, route: short, status: success, queries: [[query, item_sales_amount, Jun, [], {customer_state: RJ}, null]]}
+  basic-05:
+    - {intent: simple_query, route: short, status: success, queries: [[query, completed_order_count, Jul, [], {customer_state: [SP, MG]}, null]]}
+  basic-06:
+    - {intent: simple_query, route: short, status: success, queries: [[query, item_sales_amount, Aug, [], {customer_state: MG}, null]]}
+  basic-07:
+    - {intent: simple_query, route: short, status: success, queries: [[query, completed_order_count, May, [], {customer_state: SP}, null]]}
+  basic-08:
+    - {intent: simple_query, route: short, status: success, queries: [[query, item_sales_aov, Jun, [], {}, null]]}
+  rank-01:
+    - {intent: simple_query, route: short, status: success, queries: [[query, item_sales_amount, Jul, [customer_state], {}, 5]]}
+  rank-02:
+    - {intent: simple_query, route: short, status: success, queries: [[query, completed_order_count, Jul, [product_category], {customer_state: SP}, 4]]}
+  rank-03:
+    - {intent: simple_query, route: short, status: success, queries: [[query, item_sales_amount, Jun, [seller_id], {}, 3]]}
+  rank-04:
+    - {intent: simple_query, route: short, status: success, queries: [[query, item_sales_amount, Aug, [product_category], {customer_state: SP}, 4]]}
+  dims-01:
+    - {intent: simple_query, route: short, status: success, queries: [[query, item_sales_amount, Jul, [customer_state, product_category], {customer_state: [SP, RJ]}, 8]]}
+  dims-02:
+    - {intent: simple_query, route: short, status: success, queries: [[query, completed_order_count, Jun, [seller_id, product_category], {customer_state: MG}, 5]]}
+  dims-03:
+    - {intent: simple_query, route: short, status: success, queries: [[query, item_sales_aov, Jul, [customer_state, product_category, seller_id], {}, 3]]}
+  dims-04:
+    - {intent: simple_query, route: short, status: success, queries: [[query, item_sales_amount, May, [product_category, customer_state], {}, 6]]}
+  turn-01:
+    - {intent: simple_query, route: short, status: success, queries: [[query, item_sales_amount, Jul, [], {customer_state: SP}, null]]}
+    - intent: simple_query
+      route: short
+      status: success
+      inheritance: {keep: [metric, period, filters], change: [dimensions, limit, order]}
+      queries: [[query, item_sales_amount, Jul, [product_category], {customer_state: SP}, 3]]
+  turn-02:
+    - {intent: simple_query, route: short, status: success, queries: [[query, item_sales_amount, Jul, [], {customer_state: SP}, null]]}
+    - intent: simple_query
+      route: short
+      status: success
+      inheritance: {keep: [metric, period, dimensions], change: [filters]}
+      queries: [[query, item_sales_amount, Jul, [], {customer_state: RJ}, null]]
+    - intent: simple_query
+      route: short
+      status: success
+      inheritance: {keep: [metric, dimensions, filters], change: [period]}
+      queries: [[query, item_sales_amount, Jun, [], {customer_state: RJ}, null]]
+  turn-03:
+    - {intent: simple_query, route: short, status: success, queries: [[query, completed_order_count, Jun, [], {customer_state: SP}, null]]}
+    - intent: simple_query
+      route: short
+      status: success
+      inheritance: {keep: [metric, dimensions, filters], change: [period]}
+      queries: [[query, completed_order_count, Jul, [], {customer_state: SP}, null]]
+  turn-04:
+    - {intent: simple_query, route: short, status: success, queries: [[query, item_sales_aov, Aug, [], {customer_state: RJ}, null]]}
+    - {intent: simple_query, context_mode: follow_up, route: clarify, status: needs_clarification, error: semantic_ambiguity, business_sql_calls: 0}
+    - intent: simple_query
+      route: short
+      status: success
+      inheritance: {keep: [metric, period, filters], change: [dimensions, limit, order]}
+      queries: [[query, item_sales_aov, Aug, [product_category], {customer_state: RJ}, 3]]
+  compare-01:
+    - intent: comparison
+      route: multi
+      status: success
+      analysis: {contribution: not_requested}
+      queries: [[baseline_total, item_sales_amount, Jun, [], {}, null], [current_total, item_sales_amount, Jul, [], {}, null]]
+  compare-02:
+    - intent: comparison
+      route: multi
+      status: success
+      analysis: {contribution: not_requested}
+      queries: [[baseline_total, completed_order_count, Jun, [], {customer_state: SP}, null], [current_total, completed_order_count, Jul, [], {customer_state: SP}, null]]
+  compare-03:
+    - intent: comparison
+      route: multi
+      status: success
+      analysis: {contribution: not_requested}
+      queries: [[baseline_total, item_sales_aov, May, [], {customer_state: RJ}, null], [current_total, item_sales_aov, Jun, [], {customer_state: RJ}, null]]
+  compare-04:
+    - intent: comparison
+      route: multi
+      status: success
+      analysis: {contribution: not_requested}
+      queries: [[baseline_total, item_sales_amount, Jul, [], {customer_state: MG}, null], [current_total, item_sales_amount, Aug, [], {customer_state: MG}, null]]
+  contrib-01:
+    - intent: attribution
+      route: multi
+      status: success
+      analysis: {contribution: available, dimension: product_category, top_n: 5, reconcile: true}
+      delivery: {chart: [bar, member, delta], reports: [xlsx, pdf]}
+      queries:
+        - [baseline_total, item_sales_amount, Jun, [], {customer_state: SP}, null]
+        - [baseline_groups, item_sales_amount, Jun, [product_category], {customer_state: SP}, null]
+        - [current_total, item_sales_amount, Jul, [], {customer_state: SP}, null]
+        - [current_groups, item_sales_amount, Jul, [product_category], {customer_state: SP}, null]
+  contrib-02:
+    - intent: attribution
+      route: multi
+      status: success
+      analysis: {contribution: available, dimension: customer_state, top_n: 5, reconcile: true}
+      queries:
+        - [baseline_total, completed_order_count, Jun, [], {}, null]
+        - [baseline_groups, completed_order_count, Jun, [customer_state], {}, null]
+        - [current_total, completed_order_count, Jul, [], {}, null]
+        - [current_groups, completed_order_count, Jul, [customer_state], {}, null]
+  contrib-03:
+    - intent: attribution
+      route: multi
+      status: success
+      analysis: {contribution: unsupported, dimension: product_category}
+      queries: [[baseline_total, item_sales_aov, Jun, [], {customer_state: SP}, null], [current_total, item_sales_aov, Jul, [], {customer_state: SP}, null]]
+  contrib-04:
+    - intent: attribution
+      route: multi
+      status: success
+      analysis: {contribution: available, dimension: customer_state, top_n: 5, reconcile: true}
+      queries:
+        - [baseline_total, item_sales_amount, Jul, [], {}, null]
+        - [baseline_groups, item_sales_amount, Jul, [customer_state], {}, null]
+        - [current_total, item_sales_amount, Aug, [], {}, null]
+        - [current_groups, item_sales_amount, Aug, [customer_state], {}, null]
+  clarify-01:
+    - {intent: clarify, route: clarify, status: needs_clarification, error: semantic_ambiguity, business_sql_calls: 0}
+  clarify-02:
+    - {intent: simple_query, route: short, status: error, error: unknown_dimension, business_sql_calls: 0, rejected_dimension: payment_type}

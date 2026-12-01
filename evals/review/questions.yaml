@@ -1,0 +1,222 @@
+basic-01:
+  category: basic
+  split: dev
+  smoke: true
+  turns:
+  - question: 2018 年 7 月商品销售额是多少？
+    session: primary
+basic-02:
+  category: basic
+  split: dev
+  smoke: false
+  turns:
+  - question: 2018 年 6 月已送达订单数是多少？
+    session: primary
+basic-03:
+  category: basic
+  split: dev
+  smoke: false
+  turns:
+  - question: 2018 年 7 月 SP 州商品销售客单价是多少？
+    session: primary
+basic-04:
+  category: basic
+  split: dev
+  smoke: false
+  turns:
+  - question: 2018 年 6 月 RJ 州商品销售额是多少？
+    session: primary
+basic-05:
+  category: basic
+  split: dev
+  smoke: false
+  turns:
+  - question: 2018 年 7 月 SP 和 MG 两州的已送达订单合计多少？
+    session: primary
+basic-06:
+  category: basic
+  split: holdout
+  smoke: false
+  turns:
+  - question: 2018 年 8 月 MG 州商品销售额是多少？
+    session: primary
+basic-07:
+  category: basic
+  split: holdout
+  smoke: false
+  turns:
+  - question: 2018 年 5 月 SP 州已送达订单量是多少？
+    session: primary
+basic-08:
+  category: basic
+  split: holdout
+  smoke: false
+  turns:
+  - question: 2018 年 6 月全国商品客单价是多少？
+    session: primary
+rank-01:
+  category: top_n
+  split: dev
+  smoke: true
+  turns:
+  - question: 2018 年 7 月商品销售额最高的 5 个买家州是哪些？
+    session: primary
+rank-02:
+  category: top_n
+  split: dev
+  smoke: false
+  turns:
+  - question: 2018 年 7 月 SP 州按商品类目统计已送达订单量，前 4 名？
+    session: primary
+rank-03:
+  category: top_n
+  split: dev
+  smoke: false
+  turns:
+  - question: 2018 年 6 月按商品销售额列出前 3 位卖家。
+    session: primary
+rank-04:
+  category: top_n
+  split: holdout
+  smoke: false
+  turns:
+  - question: 2018 年 8 月 SP 州销售额最高的 4 个商品品类？
+    session: primary
+dims-01:
+  category: multidimensional
+  split: dev
+  smoke: false
+  turns:
+  - question: 2018 年 7 月 SP 和 RJ 两州按买家州、商品类目列出商品销售额，取前 8 个组合。
+    session: primary
+dims-02:
+  category: multidimensional
+  split: dev
+  smoke: false
+  turns:
+  - question: 2018 年 6 月 MG 州按卖家和商品类目选出已送达订单数最高的 5 个组合。
+    session: primary
+dims-03:
+  category: multidimensional
+  split: dev
+  smoke: false
+  turns:
+  - question: 2018 年 7 月按州、类目、卖家看客单价，只取前 3 个组合。
+    session: primary
+dims-04:
+  category: multidimensional
+  split: holdout
+  smoke: false
+  turns:
+  - question: 2018 年 5 月按类目和州看商品销售额，销售额最高的 6 组。
+    session: primary
+turn-01:
+  category: multi_turn
+  split: dev
+  smoke: true
+  turns:
+  - question: 2018 年 7 月 SP 州商品销售额。
+    session: primary
+  - question: 再按商品类目拆分，只显示前 3 名。
+    session: primary
+turn-02:
+  category: multi_turn
+  split: dev
+  smoke: false
+  turns:
+  - question: 看 2018 年 7 月 SP 州商品销售额。
+    session: primary
+  - question: 换成 RJ 州。
+    session: primary
+  - question: 改查 2018 年 6 月。
+    session: primary
+turn-03:
+  category: multi_turn
+  split: holdout
+  smoke: false
+  turns:
+  - question: 2018 年 6 月 SP 州已送达订单数。
+    session: primary
+  - question: 换到 7 月。
+    session: primary
+turn-04:
+  category: multi_turn
+  split: holdout
+  smoke: false
+  turns:
+  - question: 2018 年 8 月 RJ 州商品客单价。
+    session: primary
+  - question: 也按刚才的范围查。
+    session: secondary
+  - question: 在原范围按商品类目看客单价前 3 名。
+    session: primary
+compare-01:
+  category: comparison
+  split: dev
+  smoke: true
+  turns:
+  - question: 全国 2018 年 6 月和 7 月商品销售额相差多少？
+    session: primary
+compare-02:
+  category: comparison
+  split: dev
+  smoke: false
+  turns:
+  - question: 对比 SP 州 2018 年 6 月和 7 月的已送达订单量和变化率。
+    session: primary
+compare-03:
+  category: comparison
+  split: dev
+  smoke: false
+  turns:
+  - question: RJ 州 2018 年 5 月到 6 月商品客单价变化多少？
+    session: primary
+compare-04:
+  category: comparison
+  split: holdout
+  smoke: false
+  turns:
+  - question: 2018 年 7 月和 8 月 MG 州的商品销售额差值和变化率是多少？
+    session: primary
+contrib-01:
+  category: contribution
+  split: dev
+  smoke: false
+  turns:
+  - question: 比较 SP 州 2018 年 6 月和 7 月的商品销售额，按类目拆解前 5 个变化，生成图表及 Excel、PDF。
+    session: primary
+contrib-02:
+  category: contribution
+  split: dev
+  smoke: false
+  turns:
+  - question: 对比全国 2018 年 6 月和 7 月的送达订单量，按买家州拆解前 5 个变化并对账。
+    session: primary
+contrib-03:
+  category: contribution
+  split: dev
+  smoke: false
+  turns:
+  - question: 对比 2018 年 6 月和 7 月 SP 州的商品客单价，能否按类目拆解贡献？
+    session: primary
+contrib-04:
+  category: contribution
+  split: holdout
+  smoke: false
+  turns:
+  - question: 比较全国 2018 年 7 月和 8 月的商品销售额，按买家州拆解前 5 个变化并对账。
+    session: primary
+clarify-01:
+  category: clarification_error
+  split: dev
+  smoke: true
+  turns:
+  - question: 帮我看看最近业绩如何。
+    session: primary
+clarify-02:
+  category: clarification_error
+  split: holdout
+  smoke: false
+  turns:
+  - question: 2018 年 7 月按支付方式查商品销售额。
+    session: primary

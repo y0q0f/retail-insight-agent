@@ -1,0 +1,950 @@
+basic-01:
+- intent:
+    task_type: simple_query
+    context_mode: new
+    replace_dimensions: false
+  query:
+    metric_id: item_sales_amount
+    time_range:
+      start: '2018-07-01'
+      end: '2018-08-01'
+    dimensions: []
+    filters: []
+basic-02:
+- intent:
+    task_type: simple_query
+    context_mode: new
+    replace_dimensions: false
+  query:
+    metric_id: completed_order_count
+    time_range:
+      start: '2018-06-01'
+      end: '2018-07-01'
+    dimensions: []
+    filters: []
+basic-03:
+- intent:
+    task_type: simple_query
+    context_mode: new
+    replace_dimensions: false
+  query:
+    metric_id: item_sales_aov
+    time_range:
+      start: '2018-07-01'
+      end: '2018-08-01'
+    dimensions: []
+    filters:
+    - field: customer_state
+      operator: eq
+      value: SP
+basic-04:
+- intent:
+    task_type: simple_query
+    context_mode: new
+    replace_dimensions: false
+  query:
+    metric_id: item_sales_amount
+    time_range:
+      start: '2018-06-01'
+      end: '2018-07-01'
+    dimensions: []
+    filters:
+    - field: customer_state
+      operator: eq
+      value: RJ
+basic-05:
+- intent:
+    task_type: simple_query
+    context_mode: new
+    replace_dimensions: false
+  query:
+    metric_id: completed_order_count
+    time_range:
+      start: '2018-07-01'
+      end: '2018-08-01'
+    dimensions: []
+    filters:
+    - field: customer_state
+      operator: in
+      value:
+      - SP
+      - MG
+basic-06:
+- intent:
+    task_type: simple_query
+    context_mode: new
+    replace_dimensions: false
+  query:
+    metric_id: item_sales_amount
+    time_range:
+      start: '2018-08-01'
+      end: '2018-09-01'
+    dimensions: []
+    filters:
+    - field: customer_state
+      operator: eq
+      value: MG
+basic-07:
+- intent:
+    task_type: simple_query
+    context_mode: new
+    replace_dimensions: false
+  query:
+    metric_id: completed_order_count
+    time_range:
+      start: '2018-05-01'
+      end: '2018-06-01'
+    dimensions: []
+    filters:
+    - field: customer_state
+      operator: eq
+      value: SP
+basic-08:
+- intent:
+    task_type: simple_query
+    context_mode: new
+    replace_dimensions: false
+  query:
+    metric_id: item_sales_aov
+    time_range:
+      start: '2018-06-01'
+      end: '2018-07-01'
+    dimensions: []
+    filters: []
+rank-01:
+- intent:
+    task_type: simple_query
+    context_mode: new
+    replace_dimensions: false
+  query:
+    metric_id: item_sales_amount
+    time_range:
+      start: '2018-07-01'
+      end: '2018-08-01'
+    dimensions:
+    - customer_state
+    filters: []
+    limit: 5
+    order_by:
+    - field: item_sales_amount
+      direction: desc
+rank-02:
+- intent:
+    task_type: simple_query
+    context_mode: new
+    replace_dimensions: false
+  query:
+    metric_id: completed_order_count
+    time_range:
+      start: '2018-07-01'
+      end: '2018-08-01'
+    dimensions:
+    - product_category
+    filters:
+    - field: customer_state
+      operator: eq
+      value: SP
+    limit: 4
+    order_by:
+    - field: completed_order_count
+      direction: desc
+rank-03:
+- intent:
+    task_type: simple_query
+    context_mode: new
+    replace_dimensions: false
+  query:
+    metric_id: item_sales_amount
+    time_range:
+      start: '2018-06-01'
+      end: '2018-07-01'
+    dimensions:
+    - seller_id
+    filters: []
+    limit: 3
+    order_by:
+    - field: item_sales_amount
+      direction: desc
+rank-04:
+- intent:
+    task_type: simple_query
+    context_mode: new
+    replace_dimensions: false
+  query:
+    metric_id: item_sales_amount
+    time_range:
+      start: '2018-08-01'
+      end: '2018-09-01'
+    dimensions:
+    - product_category
+    filters:
+    - field: customer_state
+      operator: eq
+      value: SP
+    limit: 4
+    order_by:
+    - field: item_sales_amount
+      direction: desc
+dims-01:
+- intent:
+    task_type: simple_query
+    context_mode: new
+    replace_dimensions: false
+  query:
+    metric_id: item_sales_amount
+    time_range:
+      start: '2018-07-01'
+      end: '2018-08-01'
+    dimensions:
+    - customer_state
+    - product_category
+    filters:
+    - field: customer_state
+      operator: in
+      value:
+      - SP
+      - RJ
+    limit: 8
+    order_by:
+    - field: item_sales_amount
+      direction: desc
+dims-02:
+- intent:
+    task_type: simple_query
+    context_mode: new
+    replace_dimensions: false
+  query:
+    metric_id: completed_order_count
+    time_range:
+      start: '2018-06-01'
+      end: '2018-07-01'
+    dimensions:
+    - seller_id
+    - product_category
+    filters:
+    - field: customer_state
+      operator: eq
+      value: MG
+    limit: 5
+    order_by:
+    - field: completed_order_count
+      direction: desc
+dims-03:
+- intent:
+    task_type: simple_query
+    context_mode: new
+    replace_dimensions: false
+  query:
+    metric_id: item_sales_aov
+    time_range:
+      start: '2018-07-01'
+      end: '2018-08-01'
+    dimensions:
+    - customer_state
+    - product_category
+    - seller_id
+    filters: []
+    limit: 3
+    order_by:
+    - field: item_sales_aov
+      direction: desc
+dims-04:
+- intent:
+    task_type: simple_query
+    context_mode: new
+    replace_dimensions: false
+  query:
+    metric_id: item_sales_amount
+    time_range:
+      start: '2018-05-01'
+      end: '2018-06-01'
+    dimensions:
+    - product_category
+    - customer_state
+    filters: []
+    limit: 6
+    order_by:
+    - field: item_sales_amount
+      direction: desc
+turn-01:
+- intent:
+    task_type: simple_query
+    context_mode: new
+    replace_dimensions: false
+  query:
+    metric_id: item_sales_amount
+    time_range:
+      start: '2018-07-01'
+      end: '2018-08-01'
+    dimensions: []
+    filters:
+    - field: customer_state
+      operator: eq
+      value: SP
+- intent:
+    task_type: simple_query
+    context_mode: follow_up
+    replace_dimensions: true
+  query:
+    dimensions:
+    - product_category
+    limit: 3
+    order_by:
+    - field: item_sales_amount
+      direction: desc
+turn-02:
+- intent:
+    task_type: simple_query
+    context_mode: new
+    replace_dimensions: false
+  query:
+    metric_id: item_sales_amount
+    time_range:
+      start: '2018-07-01'
+      end: '2018-08-01'
+    dimensions: []
+    filters:
+    - field: customer_state
+      operator: eq
+      value: SP
+- intent:
+    task_type: simple_query
+    context_mode: follow_up
+    replace_dimensions: false
+  query:
+    filters:
+    - field: customer_state
+      operator: eq
+      value: RJ
+- intent:
+    task_type: simple_query
+    context_mode: follow_up
+    replace_dimensions: false
+  query:
+    time_range:
+      start: '2018-06-01'
+      end: '2018-07-01'
+turn-03:
+- intent:
+    task_type: simple_query
+    context_mode: new
+    replace_dimensions: false
+  query:
+    metric_id: completed_order_count
+    time_range:
+      start: '2018-06-01'
+      end: '2018-07-01'
+    dimensions: []
+    filters:
+    - field: customer_state
+      operator: eq
+      value: SP
+- intent:
+    task_type: simple_query
+    context_mode: follow_up
+    replace_dimensions: false
+  query:
+    time_range:
+      start: '2018-07-01'
+      end: '2018-08-01'
+turn-04:
+- intent:
+    task_type: simple_query
+    context_mode: new
+    replace_dimensions: false
+  query:
+    metric_id: item_sales_aov
+    time_range:
+      start: '2018-08-01'
+      end: '2018-09-01'
+    dimensions: []
+    filters:
+    - field: customer_state
+      operator: eq
+      value: RJ
+- intent:
+    task_type: simple_query
+    context_mode: follow_up
+  query: {}
+- intent:
+    task_type: simple_query
+    context_mode: follow_up
+    replace_dimensions: true
+  query:
+    dimensions:
+    - product_category
+    limit: 3
+    order_by:
+    - field: item_sales_aov
+      direction: desc
+compare-01:
+- intent:
+    task_type: comparison
+  task:
+    task_type: comparison
+    goal: 全国 2018 年 6 月和 7 月商品销售额相差多少？
+    expected_output: 结构化分析结果
+    steps:
+    - step_id: baseline_total
+      tool_name: query_data
+      arguments:
+        metric_id: item_sales_amount
+        time_range:
+          start: '2018-06-01'
+          end: '2018-07-01'
+        dimensions: []
+        filters: []
+      purpose: query_data
+      depends_on: []
+    - step_id: current_total
+      tool_name: query_data
+      arguments:
+        metric_id: item_sales_amount
+        time_range:
+          start: '2018-07-01'
+          end: '2018-08-01'
+        dimensions: []
+        filters: []
+      purpose: query_data
+      depends_on: []
+    - step_id: analysis
+      tool_name: analyze_metric_change
+      arguments:
+        metric_id: item_sales_amount
+        baseline_time_range:
+          start: '2018-06-01'
+          end: '2018-07-01'
+        current_time_range:
+          start: '2018-07-01'
+          end: '2018-08-01'
+        filters: []
+        dimension: null
+        query_refs:
+          baseline_total: baseline_total
+          current_total: current_total
+      purpose: analyze_metric_change
+      depends_on:
+      - baseline_total
+      - current_total
+compare-02:
+- intent:
+    task_type: comparison
+  task:
+    task_type: comparison
+    goal: 对比 SP 州 2018 年 6 月和 7 月的已送达订单量和变化率。
+    expected_output: 结构化分析结果
+    steps:
+    - step_id: baseline_total
+      tool_name: query_data
+      arguments:
+        metric_id: completed_order_count
+        time_range:
+          start: '2018-06-01'
+          end: '2018-07-01'
+        dimensions: []
+        filters:
+        - field: customer_state
+          operator: eq
+          value: SP
+      purpose: query_data
+      depends_on: []
+    - step_id: current_total
+      tool_name: query_data
+      arguments:
+        metric_id: completed_order_count
+        time_range:
+          start: '2018-07-01'
+          end: '2018-08-01'
+        dimensions: []
+        filters:
+        - field: customer_state
+          operator: eq
+          value: SP
+      purpose: query_data
+      depends_on: []
+    - step_id: analysis
+      tool_name: analyze_metric_change
+      arguments:
+        metric_id: completed_order_count
+        baseline_time_range:
+          start: '2018-06-01'
+          end: '2018-07-01'
+        current_time_range:
+          start: '2018-07-01'
+          end: '2018-08-01'
+        filters:
+        - field: customer_state
+          operator: eq
+          value: SP
+        dimension: null
+        query_refs:
+          baseline_total: baseline_total
+          current_total: current_total
+      purpose: analyze_metric_change
+      depends_on:
+      - baseline_total
+      - current_total
+compare-03:
+- intent:
+    task_type: comparison
+  task:
+    task_type: comparison
+    goal: RJ 州 2018 年 5 月到 6 月商品客单价变化多少？
+    expected_output: 结构化分析结果
+    steps:
+    - step_id: baseline_total
+      tool_name: query_data
+      arguments:
+        metric_id: item_sales_aov
+        time_range:
+          start: '2018-05-01'
+          end: '2018-06-01'
+        dimensions: []
+        filters:
+        - field: customer_state
+          operator: eq
+          value: RJ
+      purpose: query_data
+      depends_on: []
+    - step_id: current_total
+      tool_name: query_data
+      arguments:
+        metric_id: item_sales_aov
+        time_range:
+          start: '2018-06-01'
+          end: '2018-07-01'
+        dimensions: []
+        filters:
+        - field: customer_state
+          operator: eq
+          value: RJ
+      purpose: query_data
+      depends_on: []
+    - step_id: analysis
+      tool_name: analyze_metric_change
+      arguments:
+        metric_id: item_sales_aov
+        baseline_time_range:
+          start: '2018-05-01'
+          end: '2018-06-01'
+        current_time_range:
+          start: '2018-06-01'
+          end: '2018-07-01'
+        filters:
+        - field: customer_state
+          operator: eq
+          value: RJ
+        dimension: null
+        query_refs:
+          baseline_total: baseline_total
+          current_total: current_total
+      purpose: analyze_metric_change
+      depends_on:
+      - baseline_total
+      - current_total
+compare-04:
+- intent:
+    task_type: comparison
+  task:
+    task_type: comparison
+    goal: 2018 年 7 月和 8 月 MG 州的商品销售额差值和变化率是多少？
+    expected_output: 结构化分析结果
+    steps:
+    - step_id: baseline_total
+      tool_name: query_data
+      arguments:
+        metric_id: item_sales_amount
+        time_range:
+          start: '2018-07-01'
+          end: '2018-08-01'
+        dimensions: []
+        filters:
+        - field: customer_state
+          operator: eq
+          value: MG
+      purpose: query_data
+      depends_on: []
+    - step_id: current_total
+      tool_name: query_data
+      arguments:
+        metric_id: item_sales_amount
+        time_range:
+          start: '2018-08-01'
+          end: '2018-09-01'
+        dimensions: []
+        filters:
+        - field: customer_state
+          operator: eq
+          value: MG
+      purpose: query_data
+      depends_on: []
+    - step_id: analysis
+      tool_name: analyze_metric_change
+      arguments:
+        metric_id: item_sales_amount
+        baseline_time_range:
+          start: '2018-07-01'
+          end: '2018-08-01'
+        current_time_range:
+          start: '2018-08-01'
+          end: '2018-09-01'
+        filters:
+        - field: customer_state
+          operator: eq
+          value: MG
+        dimension: null
+        query_refs:
+          baseline_total: baseline_total
+          current_total: current_total
+      purpose: analyze_metric_change
+      depends_on:
+      - baseline_total
+      - current_total
+contrib-01:
+- intent:
+    task_type: attribution
+  task:
+    task_type: attribution
+    goal: 比较 SP 州 2018 年 6 月和 7 月的商品销售额，按类目拆解前 5 个变化，生成图表及 Excel、PDF。
+    expected_output: 结构化分析结果
+    steps:
+    - step_id: baseline_total
+      tool_name: query_data
+      arguments:
+        metric_id: item_sales_amount
+        time_range:
+          start: '2018-06-01'
+          end: '2018-07-01'
+        dimensions: []
+        filters:
+        - field: customer_state
+          operator: eq
+          value: SP
+      purpose: query_data
+      depends_on: []
+    - step_id: baseline_groups
+      tool_name: query_data
+      arguments:
+        metric_id: item_sales_amount
+        time_range:
+          start: '2018-06-01'
+          end: '2018-07-01'
+        dimensions:
+        - product_category
+        filters:
+        - field: customer_state
+          operator: eq
+          value: SP
+      purpose: query_data
+      depends_on: []
+    - step_id: current_total
+      tool_name: query_data
+      arguments:
+        metric_id: item_sales_amount
+        time_range:
+          start: '2018-07-01'
+          end: '2018-08-01'
+        dimensions: []
+        filters:
+        - field: customer_state
+          operator: eq
+          value: SP
+      purpose: query_data
+      depends_on: []
+    - step_id: current_groups
+      tool_name: query_data
+      arguments:
+        metric_id: item_sales_amount
+        time_range:
+          start: '2018-07-01'
+          end: '2018-08-01'
+        dimensions:
+        - product_category
+        filters:
+        - field: customer_state
+          operator: eq
+          value: SP
+      purpose: query_data
+      depends_on: []
+    - step_id: analysis
+      tool_name: analyze_metric_change
+      arguments:
+        metric_id: item_sales_amount
+        baseline_time_range:
+          start: '2018-06-01'
+          end: '2018-07-01'
+        current_time_range:
+          start: '2018-07-01'
+          end: '2018-08-01'
+        filters:
+        - field: customer_state
+          operator: eq
+          value: SP
+        dimension: product_category
+        top_n: 5
+        query_refs:
+          baseline_total: baseline_total
+          baseline_groups: baseline_groups
+          current_total: current_total
+          current_groups: current_groups
+      purpose: analyze_metric_change
+      depends_on:
+      - baseline_total
+      - baseline_groups
+      - current_total
+      - current_groups
+    - step_id: chart
+      tool_name: create_chart
+      arguments:
+        source_step_id: analysis
+        kind: bar
+        x_field: member
+        y_field: delta
+      purpose: create_chart
+      depends_on:
+      - analysis
+    - step_id: xlsx
+      tool_name: export_report
+      arguments:
+        source_step_id: analysis
+        format: xlsx
+      purpose: export_report
+      depends_on:
+      - analysis
+    - step_id: pdf
+      tool_name: export_report
+      arguments:
+        source_step_id: analysis
+        format: pdf
+      purpose: export_report
+      depends_on:
+      - analysis
+contrib-02:
+- intent:
+    task_type: attribution
+  task:
+    task_type: attribution
+    goal: 对比全国 2018 年 6 月和 7 月的送达订单量，按买家州拆解前 5 个变化并对账。
+    expected_output: 结构化分析结果
+    steps:
+    - step_id: baseline_total
+      tool_name: query_data
+      arguments:
+        metric_id: completed_order_count
+        time_range:
+          start: '2018-06-01'
+          end: '2018-07-01'
+        dimensions: []
+        filters: []
+      purpose: query_data
+      depends_on: []
+    - step_id: baseline_groups
+      tool_name: query_data
+      arguments:
+        metric_id: completed_order_count
+        time_range:
+          start: '2018-06-01'
+          end: '2018-07-01'
+        dimensions:
+        - customer_state
+        filters: []
+      purpose: query_data
+      depends_on: []
+    - step_id: current_total
+      tool_name: query_data
+      arguments:
+        metric_id: completed_order_count
+        time_range:
+          start: '2018-07-01'
+          end: '2018-08-01'
+        dimensions: []
+        filters: []
+      purpose: query_data
+      depends_on: []
+    - step_id: current_groups
+      tool_name: query_data
+      arguments:
+        metric_id: completed_order_count
+        time_range:
+          start: '2018-07-01'
+          end: '2018-08-01'
+        dimensions:
+        - customer_state
+        filters: []
+      purpose: query_data
+      depends_on: []
+    - step_id: analysis
+      tool_name: analyze_metric_change
+      arguments:
+        metric_id: completed_order_count
+        baseline_time_range:
+          start: '2018-06-01'
+          end: '2018-07-01'
+        current_time_range:
+          start: '2018-07-01'
+          end: '2018-08-01'
+        filters: []
+        dimension: customer_state
+        top_n: 5
+        query_refs:
+          baseline_total: baseline_total
+          baseline_groups: baseline_groups
+          current_total: current_total
+          current_groups: current_groups
+      purpose: analyze_metric_change
+      depends_on:
+      - baseline_total
+      - baseline_groups
+      - current_total
+      - current_groups
+contrib-03:
+- intent:
+    task_type: attribution
+  task:
+    task_type: attribution
+    goal: 对比 2018 年 6 月和 7 月 SP 州的商品客单价，能否按类目拆解贡献？
+    expected_output: 结构化分析结果
+    steps:
+    - step_id: baseline_total
+      tool_name: query_data
+      arguments:
+        metric_id: item_sales_aov
+        time_range:
+          start: '2018-06-01'
+          end: '2018-07-01'
+        dimensions: []
+        filters:
+        - field: customer_state
+          operator: eq
+          value: SP
+      purpose: query_data
+      depends_on: []
+    - step_id: current_total
+      tool_name: query_data
+      arguments:
+        metric_id: item_sales_aov
+        time_range:
+          start: '2018-07-01'
+          end: '2018-08-01'
+        dimensions: []
+        filters:
+        - field: customer_state
+          operator: eq
+          value: SP
+      purpose: query_data
+      depends_on: []
+    - step_id: analysis
+      tool_name: analyze_metric_change
+      arguments:
+        metric_id: item_sales_aov
+        baseline_time_range:
+          start: '2018-06-01'
+          end: '2018-07-01'
+        current_time_range:
+          start: '2018-07-01'
+          end: '2018-08-01'
+        filters:
+        - field: customer_state
+          operator: eq
+          value: SP
+        dimension: product_category
+        query_refs:
+          baseline_total: baseline_total
+          current_total: current_total
+      purpose: analyze_metric_change
+      depends_on:
+      - baseline_total
+      - current_total
+contrib-04:
+- intent:
+    task_type: attribution
+  task:
+    task_type: attribution
+    goal: 比较全国 2018 年 7 月和 8 月的商品销售额，按买家州拆解前 5 个变化并对账。
+    expected_output: 结构化分析结果
+    steps:
+    - step_id: baseline_total
+      tool_name: query_data
+      arguments:
+        metric_id: item_sales_amount
+        time_range:
+          start: '2018-07-01'
+          end: '2018-08-01'
+        dimensions: []
+        filters: []
+      purpose: query_data
+      depends_on: []
+    - step_id: baseline_groups
+      tool_name: query_data
+      arguments:
+        metric_id: item_sales_amount
+        time_range:
+          start: '2018-07-01'
+          end: '2018-08-01'
+        dimensions:
+        - customer_state
+        filters: []
+      purpose: query_data
+      depends_on: []
+    - step_id: current_total
+      tool_name: query_data
+      arguments:
+        metric_id: item_sales_amount
+        time_range:
+          start: '2018-08-01'
+          end: '2018-09-01'
+        dimensions: []
+        filters: []
+      purpose: query_data
+      depends_on: []
+    - step_id: current_groups
+      tool_name: query_data
+      arguments:
+        metric_id: item_sales_amount
+        time_range:
+          start: '2018-08-01'
+          end: '2018-09-01'
+        dimensions:
+        - customer_state
+        filters: []
+      purpose: query_data
+      depends_on: []
+    - step_id: analysis
+      tool_name: analyze_metric_change
+      arguments:
+        metric_id: item_sales_amount
+        baseline_time_range:
+          start: '2018-07-01'
+          end: '2018-08-01'
+        current_time_range:
+          start: '2018-08-01'
+          end: '2018-09-01'
+        filters: []
+        dimension: customer_state
+        top_n: 5
+        query_refs:
+          baseline_total: baseline_total
+          baseline_groups: baseline_groups
+          current_total: current_total
+          current_groups: current_groups
+      purpose: analyze_metric_change
+      depends_on:
+      - baseline_total
+      - baseline_groups
+      - current_total
+      - current_groups
+clarify-01:
+- intent:
+    task_type: clarify
+    clarification_question: 请补充要查询的指标和时间范围。
+clarify-02:
+- intent:
+    task_type: simple_query
+  query:
+    metric_id: item_sales_amount
+    time_range:
+      start: '2018-07-01'
+      end: '2018-08-01'
+    dimensions:
+    - payment_type
+    filters: []

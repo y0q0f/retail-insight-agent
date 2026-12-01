@@ -1,0 +1,15 @@
+metric_id: freight_amount
+display_name: 运费总额
+description: 按下单时间统计已送达订单的商品行运费金额之和。
+compiler_key: sum_freight_value
+source_model: dwd.fact_order_items
+time_column: order_purchase_timestamp
+default_filters: {order_status: delivered}
+allowed_dimensions: [customer_state, seller_state, product_category, seller_id]
+contribution_dimensions: [customer_state, seller_state, product_category, seller_id]
+related_models: {}
+unit: BRL
+caveats: [仅统计已送达订单商品行运费, 日期采用左闭右开区间]
+aliases: [运费总额, 总运费, 物流运费, 运费金额, 运费支出]
+version: 1
+sources: [docs/project-plan/11_DATASET_AND_DATA_CONTRACT.md, docs/data_dictionary.md]

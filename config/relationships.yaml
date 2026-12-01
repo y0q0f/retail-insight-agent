@@ -1,0 +1,40 @@
+- relationship_id: order_items_to_orders
+  left_model: ods.order_items
+  left_column: order_id
+  right_model: ods.orders
+  right_column: order_id
+  cardinality: many_to_one
+  join_type: inner
+  sources: [docs/data_dictionary.md, src/retail_insight_agent/data/transformations.py]
+- relationship_id: orders_to_customers
+  left_model: ods.orders
+  left_column: customer_id
+  right_model: ods.customers
+  right_column: customer_id
+  cardinality: many_to_one
+  join_type: inner
+  sources: [docs/data_dictionary.md, src/retail_insight_agent/data/transformations.py]
+- relationship_id: order_items_to_products
+  left_model: ods.order_items
+  left_column: product_id
+  right_model: ods.products
+  right_column: product_id
+  cardinality: many_to_one
+  join_type: inner
+  sources: [docs/data_dictionary.md, src/retail_insight_agent/data/transformations.py]
+- relationship_id: order_items_to_sellers
+  left_model: ods.order_items
+  left_column: seller_id
+  right_model: ods.sellers
+  right_column: seller_id
+  cardinality: many_to_one
+  join_type: inner
+  sources: [docs/data_dictionary.md, src/retail_insight_agent/data/transformations.py]
+- relationship_id: products_to_category_translation
+  left_model: ods.products
+  left_column: product_category_name
+  right_model: ods.category_translation
+  right_column: product_category_name
+  cardinality: many_to_zero_or_one
+  join_type: left
+  sources: [docs/data_dictionary.md, src/retail_insight_agent/data/transformations.py]

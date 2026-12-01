@@ -1,0 +1,50 @@
+{
+  "dataset_version": "retailinsight-core-v1.0.0",
+  "dataset_file": "agent_cases.jsonl",
+  "dataset_sha256": "443e71d6b3afc1a3e63ce2459806f103a48f9ebed2e36975c1cd3bde889ab2c4",
+  "data_version": "olist-phase01-1cd24fcb88b11113",
+  "database_sha256": "1cd24fcb88b1111388bf2e2c2f07ef2f34ce2f4ce4ecb3f536ce3ea3e31198c9",
+  "case_count": 30,
+  "split_counts": {
+    "dev": 20,
+    "holdout": 10
+  },
+  "split_categories": {
+    "dev": {
+      "basic": 5,
+      "clarification_error": 1,
+      "comparison": 3,
+      "contribution": 3,
+      "multi_turn": 2,
+      "multidimensional": 3,
+      "top_n": 3
+    },
+    "holdout": {
+      "basic": 3,
+      "clarification_error": 1,
+      "comparison": 1,
+      "contribution": 1,
+      "multi_turn": 2,
+      "multidimensional": 1,
+      "top_n": 1
+    }
+  },
+  "smoke_case_ids": [
+    "basic-01",
+    "rank-01",
+    "turn-01",
+    "compare-01",
+    "clarify-01"
+  ],
+  "turn_count": 36,
+  "zero_sql_turn_count": 3,
+  "query_count": 47,
+  "reference_row_count": 308,
+  "analysis_count": 8,
+  "review_source_sha256": {
+    "questions.yaml": "480753edf3f17de0fbb7c1e53422b77836a44cfa910e0d4b1fa46bb1629f1c84",
+    "expectations.yaml": "ac499c2907efdf5462817adeee3eb3e3220ea6fa9d6f2c46640d8013ceb1b96b",
+    "reference_sql.yaml": "c877db952b4953691c3d0d00647051a18d964c29db46f5d1766311c0030536fd",
+    "mock_replies.yaml": "f17725d4a4d2e58e383caa11bc0e3c15e83e5097a4286f65def1be75ed27ff51"
+  }
+}

@@ -1,0 +1,689 @@
+{
+  "status": "success",
+  "request": {
+    "metric_id": "item_sales_amount",
+    "baseline_time_range": {
+      "start": "2018-06-01",
+      "end": "2018-07-01"
+    },
+    "current_time_range": {
+      "start": "2018-07-01",
+      "end": "2018-08-01"
+    },
+    "filters": [
+      {
+        "field": "customer_state",
+        "operator": "eq",
+        "value": "SP"
+      }
+    ],
+    "dimension": "product_category",
+    "top_n": null
+  },
+  "metric": {
+    "metric_id": "item_sales_amount",
+    "display_name": "商品销售额",
+    "definition": "按下单时间统计已送达订单的商品行价格之和。",
+    "unit": "BRL",
+    "default_filters": {
+      "order_status": "delivered"
+    },
+    "allowed_dimensions": [
+      "customer_state",
+      "product_category",
+      "seller_id"
+    ],
+    "caveats": [
+      "排除运费且不使用支付金额",
+      "日期采用左闭右开区间"
+    ],
+    "source_paths": [
+      "config/metrics/item_sales_amount.yaml",
+      "docs/project-plan/11_DATASET_AND_DATA_CONTRACT.md",
+      "docs/data_dictionary.md"
+    ],
+    "version": 1
+  },
+  "baseline": "340596.94",
+  "current": "321647.25",
+  "delta": "-18949.69",
+  "growth_rate": "-0.05563670067029962159965383129983493098910401250228495887250190797",
+  "groups": [
+    {
+      "member": "bed_bath_table",
+      "baseline": "37740.78",
+      "current": "27106.04",
+      "delta": "-10634.74",
+      "contribution_rate": "0.5612091807306610292833286454817994384076995454806912408593491503"
+    },
+    {
+      "member": "telephony",
+      "baseline": "3461.59",
+      "current": "9485.75",
+      "delta": "6024.16",
+      "contribution_rate": "-0.3179028258509769816814945257679677081788673060086998784676688642"
+    },
+    {
+      "member": "baby",
+      "baseline": "13856.97",
+      "current": "8023.80",
+      "delta": "-5833.17",
+      "contribution_rate": "0.3078240330052892685843409575565616112981267767441050486841737253"
+    },
+    {
+      "member": "health_beauty",
+      "baseline": "41407.70",
+      "current": "35838.01",
+      "delta": "-5569.69",
+      "contribution_rate": "0.2939198477653196437514281236262967890239893106430764830453690799"
+    },
+    {
+      "member": "musical_instruments",
+      "baseline": "7555.68",
+      "current": "2218.77",
+      "delta": "-5336.91",
+      "contribution_rate": "0.2816357417984146442501170203839746191098640663778668674790986027"
+    },
+    {
+      "member": "construction_tools_construction",
+      "baseline": "10013.93",
+      "current": "5781.12",
+      "delta": "-4232.81",
+      "contribution_rate": "0.2233709364110969625360625952192357764163952022434140083558095146"
+    },
+    {
+      "member": "housewares",
+      "baseline": "22769.69",
+      "current": "26921.99",
+      "delta": "4152.30",
+      "contribution_rate": "-0.2191223180959688522609076982261978955856269944257663317975122548"
+    },
+    {
+      "member": "garden_tools",
+      "baseline": "5918.55",
+      "current": "9511.54",
+      "delta": "3592.99",
+      "contribution_rate": "-0.1896067956784517319280684802759306352768831574553462352154573505"
+    },
+    {
+      "member": "small_appliances",
+      "baseline": "5027.38",
+      "current": "1668.05",
+      "delta": "-3359.33",
+      "contribution_rate": "0.1772762509571396682478710733526511515491810156261131448588341023"
+    },
+    {
+      "member": "auto",
+      "baseline": "14362.81",
+      "current": "11388.24",
+      "delta": "-2974.57",
+      "contribution_rate": "0.1569719610188873802157185684831783527857183943378493262950475707"
+    },
+    {
+      "member": "watches_gifts",
+      "baseline": "26976.75",
+      "current": "29398.09",
+      "delta": "2421.34",
+      "contribution_rate": "-0.1277772881772736123915483577831616242798694859915914191736118111"
+    },
+    {
+      "member": "perfumery",
+      "baseline": "10573.50",
+      "current": "8226.72",
+      "delta": "-2346.78",
+      "contribution_rate": "0.1238426591675114474168179004511419448022632560216024642091770367"
+    },
+    {
+      "member": "costruction_tools_tools",
+      "baseline": "92.00",
+      "current": "2221.20",
+      "delta": "2129.20",
+      "contribution_rate": "-0.1123606771403648291871793153344461043953753333167983222944544212"
+    },
+    {
+      "member": "computers",
+      "baseline": "2537.00",
+      "current": "560.00",
+      "delta": "-1977.00",
+      "contribution_rate": "0.1043288834804157746116163377870561470926437319027382505993501741"
+    },
+    {
+      "member": "furniture_living_room",
+      "baseline": "1510.37",
+      "current": "3480.34",
+      "delta": "1969.97",
+      "contribution_rate": "-0.1039579011582775232734677981539539696955464706810507190355092880"
+    },
+    {
+      "member": "home_construction",
+      "baseline": "3865.00",
+      "current": "2072.41",
+      "delta": "-1792.59",
+      "contribution_rate": "0.09459732586654451867022626755371723759069409578731894822553825419"
+    },
+    {
+      "member": "pet_shop",
+      "baseline": "9234.10",
+      "current": "10944.97",
+      "delta": "1710.87",
+      "contribution_rate": "-0.09028485426410669514910270299936305026625765381913899383050593440"
+    },
+    {
+      "member": "construction_tools_lights",
+      "baseline": "1375.88",
+      "current": "3071.49",
+      "delta": "1695.61",
+      "contribution_rate": "-0.08947956404563874131977884598639872208991281651573191962507038374"
+    },
+    {
+      "member": "cool_stuff",
+      "baseline": "5821.04",
+      "current": "7362.05",
+      "delta": "1541.01",
+      "contribution_rate": "-0.08132111923730678443816231294548881802288058538160782577445857953"
+    },
+    {
+      "member": "home_appliances_2",
+      "baseline": "2648.03",
+      "current": "4188.78",
+      "delta": "1540.75",
+      "contribution_rate": "-0.08130739869623197002167317776702415712341468382860089004094526085"
+    },
+    {
+      "member": "consoles_games",
+      "baseline": "4541.33",
+      "current": "3051.95",
+      "delta": "-1489.38",
+      "contribution_rate": "0.07859653640771959857918520039114096325586328852873054915410225708"
+    },
+    {
+      "member": "UNKNOWN",
+      "baseline": "932.33",
+      "current": "2337.13",
+      "delta": "1404.80",
+      "contribution_rate": "-0.07413313885345881647668114887367550603730192947747430169042343173"
+    },
+    {
+      "member": "stationery",
+      "baseline": "6156.76",
+      "current": "7554.42",
+      "delta": "1397.66",
+      "contribution_rate": "-0.07375635168701968211617182128045366441350755606028383577778844931"
+    },
+    {
+      "member": "sports_leisure",
+      "baseline": "18533.33",
+      "current": "19816.57",
+      "delta": "1283.24",
+      "contribution_rate": "-0.06771825818786481467506856312689020242547503415623157951396566382"
+    },
+    {
+      "member": "small_appliances_home_oven_and_coffee",
+      "baseline": "750.00",
+      "current": "1984.39",
+      "delta": "1234.39",
+      "contribution_rate": "-0.06514037960515449065393681901920295266043930006242846189040559503"
+    },
+    {
+      "member": "fashion_bags_accessories",
+      "baseline": "3109.06",
+      "current": "2182.54",
+      "delta": "-926.52",
+      "contribution_rate": "0.04889367583321943525197509827337544835825810343071575313369242452"
+    },
+    {
+      "member": "electronics",
+      "baseline": "4089.42",
+      "current": "3260.80",
+      "delta": "-828.62",
+      "contribution_rate": "0.04372736440543354535087381376687428659782824943310418270694665717"
+    },
+    {
+      "member": "fixed_telephony",
+      "baseline": "1340.58",
+      "current": "536.49",
+      "delta": "-804.09",
+      "contribution_rate": "0.04243288412633663136441809866018916404437222983594982292586316715"
+    },
+    {
+      "member": "art",
+      "baseline": "1431.51",
+      "current": "678.93",
+      "delta": "-752.58",
+      "contribution_rate": "0.03971463385416859062074366388051730661556996446907574741328222256"
+    },
+    {
+      "member": "air_conditioning",
+      "baseline": "1856.80",
+      "current": "1124.97",
+      "delta": "-731.83",
+      "contribution_rate": "0.03861962913377474776632229867612610021588743668102222252712313500"
+    },
+    {
+      "member": "music",
+      "baseline": "54.88",
+      "current": "780.40",
+      "delta": "725.52",
+      "contribution_rate": "-0.03828664215615136711998982569107990684808036437535389760993451608"
+    },
+    {
+      "member": "food",
+      "baseline": "876.39",
+      "current": "1510.99",
+      "delta": "634.60",
+      "contribution_rate": "-0.03348867448491241809232763174489925692715817514692852495212322735"
+    },
+    {
+      "member": "kitchen_dining_laundry_garden_furniture",
+      "baseline": "1874.78",
+      "current": "1321.30",
+      "delta": "-553.48",
+      "contribution_rate": "0.02920786566957032014771745606392505629379689060876457609596779683"
+    },
+    {
+      "member": "furniture_decor",
+      "baseline": "16919.89",
+      "current": "17430.67",
+      "delta": "510.78",
+      "contribution_rate": "-0.02695453065459118328584794790838267011228152017262551524589584315"
+    },
+    {
+      "member": "costruction_tools_garden",
+      "baseline": "293.65",
+      "current": "783.32",
+      "delta": "489.67",
+      "contribution_rate": "-0.02584052826193990508551854937996347169795389792656238703641062202"
+    },
+    {
+      "member": "arts_and_craftmanship",
+      "baseline": "0",
+      "current": "467.18",
+      "delta": "467.18",
+      "contribution_rate": "-0.02465370145896845805920835644277030389415341359146244608750855555"
+    },
+    {
+      "member": "toys",
+      "baseline": "7542.82",
+      "current": "7130.45",
+      "delta": "-412.37",
+      "contribution_rate": "0.02176130585777392664471028285950851966443778235950034011110471992"
+    },
+    {
+      "member": "market_place",
+      "baseline": "401.56",
+      "current": "0",
+      "delta": "-401.56",
+      "contribution_rate": "0.02119084797693260417452739332411242611356702932871197365233943141"
+    },
+    {
+      "member": "luggage_accessories",
+      "baseline": "2286.28",
+      "current": "1908.37",
+      "delta": "-377.91",
+      "contribution_rate": "0.01994280645224275436695798189838461737368790729558108866160871233"
+    },
+    {
+      "member": "office_furniture",
+      "baseline": "6039.14",
+      "current": "5683.43",
+      "delta": "-355.71",
+      "contribution_rate": "0.01877128332970090803596259358332510980390708238498888372316380901"
+    },
+    {
+      "member": "industry_commerce_and_business",
+      "baseline": "1297.00",
+      "current": "955.00",
+      "delta": "-342.00",
+      "contribution_rate": "0.01804778864456357861263165782659241391283973510912315715982688899"
+    },
+    {
+      "member": "christmas_supplies",
+      "baseline": "58.73",
+      "current": "397.88",
+      "delta": "339.15",
+      "contribution_rate": "-0.01789739040585888212419306067803747713023273731654713085016166491"
+    },
+    {
+      "member": "home_appliances",
+      "baseline": "2892.29",
+      "current": "2566.26",
+      "delta": "-326.03",
+      "contribution_rate": "0.01720503079469901618443362398012843481872262818019714306672035268"
+    },
+    {
+      "member": "fashion_shoes",
+      "baseline": "390.59",
+      "current": "99.90",
+      "delta": "-290.69",
+      "contribution_rate": "0.01534009263476077972779501933804721871439585555225441682687157415"
+    },
+    {
+      "member": "dvds_blu_ray",
+      "baseline": "357.88",
+      "current": "83.99",
+      "delta": "-273.89",
+      "contribution_rate": "0.01445353459608046358542013088340759136429144751180626173831867434"
+    },
+    {
+      "member": "home_confort",
+      "baseline": "1738.70",
+      "current": "1480.49",
+      "delta": "-258.21",
+      "contribution_rate": "0.01362608042664550185253690165907727250419400000738798365566930119"
+    },
+    {
+      "member": "computers_accessories",
+      "baseline": "17526.89",
+      "current": "17272.09",
+      "delta": "-254.80",
+      "contribution_rate": "0.01344613025331812815935247489536768147658352194679701884305231378"
+    },
+    {
+      "member": "food_drink",
+      "baseline": "83.63",
+      "current": "323.90",
+      "delta": "240.27",
+      "contribution_rate": "-0.01267936309248330711478657434501567044104679284990941804325031175"
+    },
+    {
+      "member": "fashion_male_clothing",
+      "baseline": "342.80",
+      "current": "114.90",
+      "delta": "-227.90",
+      "contribution_rate": "0.01202658196519309814566887373883161149338063050107943718340511111"
+    },
+    {
+      "member": "construction_tools_safety",
+      "baseline": "552.12",
+      "current": "338.90",
+      "delta": "-213.22",
+      "contribution_rate": "0.01125189910758434570697462597013460378507511204668783499888388675"
+    },
+    {
+      "member": "books_general_interest",
+      "baseline": "2419.71",
+      "current": "2213.76",
+      "delta": "-205.95",
+      "contribution_rate": "0.01086825167060780413822073078768043171154778785299390121949224499"
+    },
+    {
+      "member": "agro_industry_and_commerce",
+      "baseline": "2207.90",
+      "current": "2033.09",
+      "delta": "-174.81",
+      "contribution_rate": "0.009224953020339646717175848259259122444747117235163213751781691416"
+    },
+    {
+      "member": "signaling_and_security",
+      "baseline": "1721.80",
+      "current": "1555.70",
+      "delta": "-166.10",
+      "contribution_rate": "0.008765314894333363764789819780692982312639415209430866679085515383"
+    },
+    {
+      "member": "drinks",
+      "baseline": "755.98",
+      "current": "624.49",
+      "delta": "-131.49",
+      "contribution_rate": "0.006938899792028260092909171601224083349120750788007613844870285477"
+    },
+    {
+      "member": "furniture_mattress_and_upholstery",
+      "baseline": "0",
+      "current": "129.90",
+      "delta": "129.90",
+      "contribution_rate": "-0.006854993406224587315148691086767118617771583598465199166846528888"
+    },
+    {
+      "member": "furniture_bedroom",
+      "baseline": "755.99",
+      "current": "868.90",
+      "delta": "112.91",
+      "contribution_rate": "-0.005958408818297291406877896155557162148826709038511975657649280806"
+    },
+    {
+      "member": "fashion_childrens_clothes",
+      "baseline": "89.99",
+      "current": "0",
+      "delta": "-89.99",
+      "contribution_rate": "0.004748890351240574384066441192441670549755695211900564072552110351"
+    },
+    {
+      "member": "books_technical",
+      "baseline": "721.56",
+      "current": "649.72",
+      "delta": "-71.84",
+      "contribution_rate": "0.003791091041594875694536427772697073144732182953916396521526209664"
+    },
+    {
+      "member": "diapers_and_hygiene",
+      "baseline": "141.00",
+      "current": "74.00",
+      "delta": "-67.00",
+      "contribution_rate": "0.003535677892356022710661757527431847170059246351787285174585969480"
+    },
+    {
+      "member": "cine_photo",
+      "baseline": "245.15",
+      "current": "288.65",
+      "delta": "43.50",
+      "contribution_rate": "-0.002295552064440104297220693320049035102948913676160401568574472722"
+    },
+    {
+      "member": "books_imported",
+      "baseline": "143.77",
+      "current": "182.82",
+      "delta": "39.05",
+      "contribution_rate": "-0.002060719726813472938079725842480800477474829403541693821904210570"
+    },
+    {
+      "member": "party_supplies",
+      "baseline": "84.80",
+      "current": "57.50",
+      "delta": "-27.30",
+      "contribution_rate": "0.001440656812855513731359193738789394443919663065728252018898462191"
+    },
+    {
+      "member": "audio",
+      "baseline": "213.70",
+      "current": "236.05",
+      "delta": "22.35",
+      "contribution_rate": "-0.001179438819315777725123735533404504242549614268096206323164125640"
+    },
+    {
+      "member": "fashion_underwear_beach",
+      "baseline": "49.90",
+      "current": "59.90",
+      "delta": "10.00",
+      "contribution_rate": "-0.0005277131182620929418898145563331115179192905002667589812814879821"
+    },
+    {
+      "member": "home_comfort_2",
+      "baseline": "25.80",
+      "current": "25.80",
+      "delta": "0.00",
+      "contribution_rate": "-0"
+    }
+  ],
+  "aligned_group_count": 65,
+  "largest_increase": {
+    "member": "telephony",
+    "baseline": "3461.59",
+    "current": "9485.75",
+    "delta": "6024.16",
+    "contribution_rate": "-0.3179028258509769816814945257679677081788673060086998784676688642"
+  },
+  "largest_decrease": {
+    "member": "bed_bath_table",
+    "baseline": "37740.78",
+    "current": "27106.04",
+    "delta": "-10634.74",
+    "contribution_rate": "0.5612091807306610292833286454817994384076995454806912408593491503"
+  },
+  "reconciliation": {
+    "passed": true,
+    "baseline_group_sum": "340596.94",
+    "current_group_sum": "321647.25",
+    "group_delta_sum": "-18949.69",
+    "baseline_error": "0.00",
+    "current_error": "0.00",
+    "delta_error": "0.00",
+    "tolerances": {
+      "absolute": "0.000001",
+      "relative": "1E-12",
+      "near_zero": "0.000001"
+    },
+    "baseline_tolerance": "0.000001",
+    "current_tolerance": "0.000001",
+    "delta_tolerance": "0.000001"
+  },
+  "contribution_status": "available",
+  "contribution_reason": null,
+  "evidence": [
+    {
+      "role": "baseline_total",
+      "query_step_id": null,
+      "time_range": {
+        "start": "2018-06-01",
+        "end": "2018-07-01"
+      },
+      "dimensions": [],
+      "sql": "SELECT SUM(\"price\") AS \"item_sales_amount\" FROM ads.ads_query_order_items WHERE \"order_purchase_timestamp\" >= ? AND \"order_purchase_timestamp\" < ? AND \"order_status\" = ? AND \"customer_state\" = ? LIMIT 501",
+      "parameters": [
+        {
+          "field": "start",
+          "value_type": "date"
+        },
+        {
+          "field": "end",
+          "value_type": "date"
+        },
+        {
+          "field": "order_status",
+          "value_type": "text"
+        },
+        {
+          "field": "customer_state",
+          "value_type": "text"
+        }
+      ],
+      "source_views": [
+        "ads.ads_query_order_items"
+      ],
+      "snapshot_id": "7c29974be2dcc1584bd97775",
+      "elapsed_ms": 8.625,
+      "row_count": 1,
+      "status": "success"
+    },
+    {
+      "role": "current_total",
+      "query_step_id": null,
+      "time_range": {
+        "start": "2018-07-01",
+        "end": "2018-08-01"
+      },
+      "dimensions": [],
+      "sql": "SELECT SUM(\"price\") AS \"item_sales_amount\" FROM ads.ads_query_order_items WHERE \"order_purchase_timestamp\" >= ? AND \"order_purchase_timestamp\" < ? AND \"order_status\" = ? AND \"customer_state\" = ? LIMIT 501",
+      "parameters": [
+        {
+          "field": "start",
+          "value_type": "date"
+        },
+        {
+          "field": "end",
+          "value_type": "date"
+        },
+        {
+          "field": "order_status",
+          "value_type": "text"
+        },
+        {
+          "field": "customer_state",
+          "value_type": "text"
+        }
+      ],
+      "source_views": [
+        "ads.ads_query_order_items"
+      ],
+      "snapshot_id": "7c29974be2dcc1584bd97775",
+      "elapsed_ms": 7.258,
+      "row_count": 1,
+      "status": "success"
+    },
+    {
+      "role": "baseline_groups",
+      "query_step_id": null,
+      "time_range": {
+        "start": "2018-06-01",
+        "end": "2018-07-01"
+      },
+      "dimensions": [
+        "product_category"
+      ],
+      "sql": "SELECT \"product_category\", SUM(\"price\") AS \"item_sales_amount\" FROM ads.ads_query_order_items WHERE \"order_purchase_timestamp\" >= ? AND \"order_purchase_timestamp\" < ? AND \"order_status\" = ? AND \"customer_state\" = ? GROUP BY \"product_category\" ORDER BY \"product_category\" ASC LIMIT 501",
+      "parameters": [
+        {
+          "field": "start",
+          "value_type": "date"
+        },
+        {
+          "field": "end",
+          "value_type": "date"
+        },
+        {
+          "field": "order_status",
+          "value_type": "text"
+        },
+        {
+          "field": "customer_state",
+          "value_type": "text"
+        }
+      ],
+      "source_views": [
+        "ads.ads_query_order_items"
+      ],
+      "snapshot_id": "7c29974be2dcc1584bd97775",
+      "elapsed_ms": 7.911,
+      "row_count": 63,
+      "status": "success"
+    },
+    {
+      "role": "current_groups",
+      "query_step_id": null,
+      "time_range": {
+        "start": "2018-07-01",
+        "end": "2018-08-01"
+      },
+      "dimensions": [
+        "product_category"
+      ],
+      "sql": "SELECT \"product_category\", SUM(\"price\") AS \"item_sales_amount\" FROM ads.ads_query_order_items WHERE \"order_purchase_timestamp\" >= ? AND \"order_purchase_timestamp\" < ? AND \"order_status\" = ? AND \"customer_state\" = ? GROUP BY \"product_category\" ORDER BY \"product_category\" ASC LIMIT 501",
+      "parameters": [
+        {
+          "field": "start",
+          "value_type": "date"
+        },
+        {
+          "field": "end",
+          "value_type": "date"
+        },
+        {
+          "field": "order_status",
+          "value_type": "text"
+        },
+        {
+          "field": "customer_state",
+          "value_type": "text"
+        }
+      ],
+      "source_views": [
+        "ads.ads_query_order_items"
+      ],
+      "snapshot_id": "7c29974be2dcc1584bd97775",
+      "elapsed_ms": 7.489,
+      "row_count": 63,
+      "status": "success"
+    }
+  ],
+  "summary": "商品销售额（BRL）。基期 [2018-06-01, 2018-07-01)，报告期 [2018-07-01, 2018-08-01)。基期 340596.94，报告期 321647.25，差值 -18949.69。变化率 -5.56%。贡献率是对净变化的份额，可能为负或超过 100%，仅用于描述性分析。"
+}

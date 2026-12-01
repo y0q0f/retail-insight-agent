@@ -1,0 +1,15 @@
+metric_id: canceled_order_count
+display_name: 取消订单数
+description: 按下单时间统计订单状态为已取消（canceled）的去重订单数。
+compiler_key: count_distinct_order
+source_model: dwd.fact_order_items
+time_column: order_purchase_timestamp
+default_filters: {order_status: canceled}
+allowed_dimensions: [customer_state, seller_state, product_category, seller_id]
+contribution_dimensions: [customer_state]
+related_models: {}
+unit: orders
+caveats: [仅统计有商品明细的已取消订单, 跨类目或卖家重新计算时按订单号去重]
+aliases: [取消订单数, 取消单量, 取消订单量, 已取消订单, 退单数, canceled orders]
+version: 1
+sources: [docs/project-plan/11_DATASET_AND_DATA_CONTRACT.md, docs/data_dictionary.md]

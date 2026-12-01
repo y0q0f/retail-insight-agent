@@ -1,0 +1,214 @@
+# SQL and bindings are authored here for the reference side only.
+# Key format: <case ID>/<1-based turn>/<query role>.
+# Order dates are midnight source timestamps. Missing translations/state use UNKNOWN.
+database_sha256: 1cd24fcb88b1111388bf2e2c2f07ef2f34ce2f4ce4ecb3f536ce3ea3e31198c9
+queries:
+  total_sales: |
+    SELECT SUM(it.price) AS item_sales_amount
+    FROM ods.orders AS o JOIN ods.order_items AS it ON it.order_id = o.order_id
+    WHERE o.order_status = ? AND o.order_purchase_timestamp >= CAST(? AS TIMESTAMP)
+      AND o.order_purchase_timestamp < CAST(? AS TIMESTAMP)
+  state_sales: |
+    SELECT SUM(it.price) AS item_sales_amount
+    FROM ods.orders AS o JOIN ods.order_items AS it ON it.order_id = o.order_id
+    JOIN ods.customers AS buyer ON buyer.customer_id = o.customer_id
+    WHERE o.order_status = ? AND o.order_purchase_timestamp >= CAST(? AS TIMESTAMP)
+      AND o.order_purchase_timestamp < CAST(? AS TIMESTAMP) AND buyer.customer_state = ?
+  total_orders: |
+    SELECT COUNT(DISTINCT o.order_id) AS completed_order_count
+    FROM ods.orders AS o JOIN ods.order_items AS it ON it.order_id = o.order_id
+    WHERE o.order_status = ? AND o.order_purchase_timestamp >= CAST(? AS TIMESTAMP)
+      AND o.order_purchase_timestamp < CAST(? AS TIMESTAMP)
+  state_orders: |
+    SELECT COUNT(DISTINCT o.order_id) AS completed_order_count
+    FROM ods.orders AS o JOIN ods.order_items AS it ON it.order_id = o.order_id
+    JOIN ods.customers AS buyer ON buyer.customer_id = o.customer_id
+    WHERE o.order_status = ? AND o.order_purchase_timestamp >= CAST(? AS TIMESTAMP)
+      AND o.order_purchase_timestamp < CAST(? AS TIMESTAMP) AND buyer.customer_state = ?
+  two_states_orders: |
+    SELECT COUNT(DISTINCT o.order_id) AS completed_order_count
+    FROM ods.orders AS o JOIN ods.order_items AS it ON it.order_id = o.order_id
+    JOIN ods.customers AS buyer ON buyer.customer_id = o.customer_id
+    WHERE o.order_status = ? AND o.order_purchase_timestamp >= CAST(? AS TIMESTAMP)
+      AND o.order_purchase_timestamp < CAST(? AS TIMESTAMP) AND buyer.customer_state IN (?, ?)
+  total_aov: |
+    SELECT SUM(it.price) / NULLIF(COUNT(DISTINCT o.order_id), 0) AS item_sales_aov
+    FROM ods.orders AS o JOIN ods.order_items AS it ON it.order_id = o.order_id
+    WHERE o.order_status = ? AND o.order_purchase_timestamp >= CAST(? AS TIMESTAMP)
+      AND o.order_purchase_timestamp < CAST(? AS TIMESTAMP)
+  state_aov: |
+    SELECT SUM(it.price) / NULLIF(COUNT(DISTINCT o.order_id), 0) AS item_sales_aov
+    FROM ods.orders AS o JOIN ods.order_items AS it ON it.order_id = o.order_id
+    JOIN ods.customers AS buyer ON buyer.customer_id = o.customer_id
+    WHERE o.order_status = ? AND o.order_purchase_timestamp >= CAST(? AS TIMESTAMP)
+      AND o.order_purchase_timestamp < CAST(? AS TIMESTAMP) AND buyer.customer_state = ?
+  rank_states: |
+    SELECT COALESCE(buyer.customer_state, 'UNKNOWN') AS customer_state, SUM(it.price) AS item_sales_amount
+    FROM ods.orders AS o JOIN ods.order_items AS it ON it.order_id = o.order_id
+    JOIN ods.customers AS buyer ON buyer.customer_id = o.customer_id
+    WHERE o.order_status = ? AND o.order_purchase_timestamp >= CAST(? AS TIMESTAMP)
+      AND o.order_purchase_timestamp < CAST(? AS TIMESTAMP)
+    GROUP BY COALESCE(buyer.customer_state, 'UNKNOWN')
+    ORDER BY item_sales_amount DESC NULLS LAST, customer_state ASC LIMIT ?
+  rank_categories_orders: |
+    SELECT COALESCE(t.product_category_name_english, 'UNKNOWN') AS product_category,
+           COUNT(DISTINCT o.order_id) AS completed_order_count
+    FROM ods.orders AS o JOIN ods.order_items AS it ON it.order_id = o.order_id
+    JOIN ods.customers AS buyer ON buyer.customer_id = o.customer_id
+    JOIN ods.products AS p ON p.product_id = it.product_id
+    LEFT JOIN ods.category_translation AS t ON t.product_category_name = p.product_category_name
+    WHERE o.order_status = ? AND o.order_purchase_timestamp >= CAST(? AS TIMESTAMP)
+      AND o.order_purchase_timestamp < CAST(? AS TIMESTAMP) AND buyer.customer_state = ?
+    GROUP BY COALESCE(t.product_category_name_english, 'UNKNOWN')
+    ORDER BY completed_order_count DESC NULLS LAST, product_category ASC LIMIT ?
+  rank_sellers: |
+    SELECT it.seller_id AS seller_id, SUM(it.price) AS item_sales_amount
+    FROM ods.orders AS o JOIN ods.order_items AS it ON it.order_id = o.order_id
+    JOIN ods.sellers AS s ON s.seller_id = it.seller_id
+    WHERE o.order_status = ? AND o.order_purchase_timestamp >= CAST(? AS TIMESTAMP)
+      AND o.order_purchase_timestamp < CAST(? AS TIMESTAMP)
+    GROUP BY it.seller_id ORDER BY item_sales_amount DESC NULLS LAST, seller_id ASC LIMIT ?
+  rank_categories_sales: |
+    SELECT COALESCE(t.product_category_name_english, 'UNKNOWN') AS product_category,
+           SUM(it.price) AS item_sales_amount
+    FROM ods.orders AS o JOIN ods.order_items AS it ON it.order_id = o.order_id
+    JOIN ods.customers AS buyer ON buyer.customer_id = o.customer_id
+    JOIN ods.products AS p ON p.product_id = it.product_id
+    LEFT JOIN ods.category_translation AS t ON t.product_category_name = p.product_category_name
+    WHERE o.order_status = ? AND o.order_purchase_timestamp >= CAST(? AS TIMESTAMP)
+      AND o.order_purchase_timestamp < CAST(? AS TIMESTAMP) AND buyer.customer_state = ?
+    GROUP BY COALESCE(t.product_category_name_english, 'UNKNOWN')
+    ORDER BY item_sales_amount DESC NULLS LAST, product_category ASC LIMIT ?
+  rank_state_category_filtered: |
+    SELECT COALESCE(buyer.customer_state, 'UNKNOWN') AS customer_state,
+           COALESCE(t.product_category_name_english, 'UNKNOWN') AS product_category,
+           SUM(it.price) AS item_sales_amount
+    FROM ods.orders AS o JOIN ods.order_items AS it ON it.order_id = o.order_id
+    JOIN ods.customers AS buyer ON buyer.customer_id = o.customer_id
+    JOIN ods.products AS p ON p.product_id = it.product_id
+    LEFT JOIN ods.category_translation AS t ON t.product_category_name = p.product_category_name
+    WHERE o.order_status = ? AND o.order_purchase_timestamp >= CAST(? AS TIMESTAMP)
+      AND o.order_purchase_timestamp < CAST(? AS TIMESTAMP) AND buyer.customer_state IN (?, ?)
+    GROUP BY COALESCE(buyer.customer_state, 'UNKNOWN'), COALESCE(t.product_category_name_english, 'UNKNOWN')
+    ORDER BY item_sales_amount DESC NULLS LAST, customer_state ASC, product_category ASC LIMIT ?
+  rank_seller_category_orders: |
+    SELECT it.seller_id AS seller_id, COALESCE(t.product_category_name_english, 'UNKNOWN') AS product_category,
+           COUNT(DISTINCT o.order_id) AS completed_order_count
+    FROM ods.orders AS o JOIN ods.order_items AS it ON it.order_id = o.order_id
+    JOIN ods.customers AS buyer ON buyer.customer_id = o.customer_id
+    JOIN ods.sellers AS s ON s.seller_id = it.seller_id
+    JOIN ods.products AS p ON p.product_id = it.product_id
+    LEFT JOIN ods.category_translation AS t ON t.product_category_name = p.product_category_name
+    WHERE o.order_status = ? AND o.order_purchase_timestamp >= CAST(? AS TIMESTAMP)
+      AND o.order_purchase_timestamp < CAST(? AS TIMESTAMP) AND buyer.customer_state = ?
+    GROUP BY it.seller_id, COALESCE(t.product_category_name_english, 'UNKNOWN')
+    ORDER BY completed_order_count DESC NULLS LAST, seller_id ASC, product_category ASC LIMIT ?
+  rank_triple_aov: |
+    SELECT COALESCE(buyer.customer_state, 'UNKNOWN') AS customer_state,
+           COALESCE(t.product_category_name_english, 'UNKNOWN') AS product_category, it.seller_id,
+           SUM(it.price) / NULLIF(COUNT(DISTINCT o.order_id), 0) AS item_sales_aov
+    FROM ods.orders AS o JOIN ods.order_items AS it ON it.order_id = o.order_id
+    JOIN ods.customers AS buyer ON buyer.customer_id = o.customer_id
+    JOIN ods.sellers AS s ON s.seller_id = it.seller_id
+    JOIN ods.products AS p ON p.product_id = it.product_id
+    LEFT JOIN ods.category_translation AS t ON t.product_category_name = p.product_category_name
+    WHERE o.order_status = ? AND o.order_purchase_timestamp >= CAST(? AS TIMESTAMP)
+      AND o.order_purchase_timestamp < CAST(? AS TIMESTAMP)
+    GROUP BY COALESCE(buyer.customer_state, 'UNKNOWN'), COALESCE(t.product_category_name_english, 'UNKNOWN'), it.seller_id
+    ORDER BY item_sales_aov DESC NULLS LAST, customer_state ASC, product_category ASC, seller_id ASC LIMIT ?
+  rank_category_state: |
+    SELECT COALESCE(t.product_category_name_english, 'UNKNOWN') AS product_category,
+           COALESCE(buyer.customer_state, 'UNKNOWN') AS customer_state,
+           SUM(it.price) AS item_sales_amount
+    FROM ods.orders AS o JOIN ods.order_items AS it ON it.order_id = o.order_id
+    JOIN ods.customers AS buyer ON buyer.customer_id = o.customer_id
+    JOIN ods.products AS p ON p.product_id = it.product_id
+    LEFT JOIN ods.category_translation AS t ON t.product_category_name = p.product_category_name
+    WHERE o.order_status = ? AND o.order_purchase_timestamp >= CAST(? AS TIMESTAMP)
+      AND o.order_purchase_timestamp < CAST(? AS TIMESTAMP)
+    GROUP BY COALESCE(t.product_category_name_english, 'UNKNOWN'), COALESCE(buyer.customer_state, 'UNKNOWN')
+    ORDER BY item_sales_amount DESC NULLS LAST, product_category ASC, customer_state ASC LIMIT ?
+  rank_categories_aov: |
+    SELECT COALESCE(t.product_category_name_english, 'UNKNOWN') AS product_category,
+           SUM(it.price) / NULLIF(COUNT(DISTINCT o.order_id), 0) AS item_sales_aov
+    FROM ods.orders AS o JOIN ods.order_items AS it ON it.order_id = o.order_id
+    JOIN ods.customers AS buyer ON buyer.customer_id = o.customer_id
+    JOIN ods.products AS p ON p.product_id = it.product_id
+    LEFT JOIN ods.category_translation AS t ON t.product_category_name = p.product_category_name
+    WHERE o.order_status = ? AND o.order_purchase_timestamp >= CAST(? AS TIMESTAMP)
+      AND o.order_purchase_timestamp < CAST(? AS TIMESTAMP) AND buyer.customer_state = ?
+    GROUP BY COALESCE(t.product_category_name_english, 'UNKNOWN')
+    ORDER BY item_sales_aov DESC NULLS LAST, product_category ASC LIMIT ?
+  category_totals: |
+    SELECT COALESCE(t.product_category_name_english, 'UNKNOWN') AS product_category,
+           SUM(it.price) AS item_sales_amount
+    FROM ods.orders AS o JOIN ods.order_items AS it ON it.order_id = o.order_id
+    JOIN ods.customers AS buyer ON buyer.customer_id = o.customer_id
+    JOIN ods.products AS p ON p.product_id = it.product_id
+    LEFT JOIN ods.category_translation AS t ON t.product_category_name = p.product_category_name
+    WHERE o.order_status = ? AND o.order_purchase_timestamp >= CAST(? AS TIMESTAMP)
+      AND o.order_purchase_timestamp < CAST(? AS TIMESTAMP) AND buyer.customer_state = ?
+    GROUP BY COALESCE(t.product_category_name_english, 'UNKNOWN') ORDER BY product_category ASC
+  state_counts: |
+    SELECT COALESCE(buyer.customer_state, 'UNKNOWN') AS customer_state,
+           COUNT(DISTINCT o.order_id) AS completed_order_count
+    FROM ods.orders AS o JOIN ods.order_items AS it ON it.order_id = o.order_id
+    JOIN ods.customers AS buyer ON buyer.customer_id = o.customer_id
+    WHERE o.order_status = ? AND o.order_purchase_timestamp >= CAST(? AS TIMESTAMP)
+      AND o.order_purchase_timestamp < CAST(? AS TIMESTAMP)
+    GROUP BY COALESCE(buyer.customer_state, 'UNKNOWN') ORDER BY customer_state ASC
+  state_totals: |
+    SELECT COALESCE(buyer.customer_state, 'UNKNOWN') AS customer_state, SUM(it.price) AS item_sales_amount
+    FROM ods.orders AS o JOIN ods.order_items AS it ON it.order_id = o.order_id
+    JOIN ods.customers AS buyer ON buyer.customer_id = o.customer_id
+    WHERE o.order_status = ? AND o.order_purchase_timestamp >= CAST(? AS TIMESTAMP)
+      AND o.order_purchase_timestamp < CAST(? AS TIMESTAMP)
+    GROUP BY COALESCE(buyer.customer_state, 'UNKNOWN') ORDER BY customer_state ASC
+bindings:
+  basic-01/1/query: [total_sales, delivered, '2018-07-01', '2018-08-01']
+  basic-02/1/query: [total_orders, delivered, '2018-06-01', '2018-07-01']
+  basic-03/1/query: [state_aov, delivered, '2018-07-01', '2018-08-01', SP]
+  basic-04/1/query: [state_sales, delivered, '2018-06-01', '2018-07-01', RJ]
+  basic-05/1/query: [two_states_orders, delivered, '2018-07-01', '2018-08-01', SP, MG]
+  basic-06/1/query: [state_sales, delivered, '2018-08-01', '2018-09-01', MG]
+  basic-07/1/query: [state_orders, delivered, '2018-05-01', '2018-06-01', SP]
+  basic-08/1/query: [total_aov, delivered, '2018-06-01', '2018-07-01']
+  rank-01/1/query: [rank_states, delivered, '2018-07-01', '2018-08-01', 5]
+  rank-02/1/query: [rank_categories_orders, delivered, '2018-07-01', '2018-08-01', SP, 4]
+  rank-03/1/query: [rank_sellers, delivered, '2018-06-01', '2018-07-01', 3]
+  rank-04/1/query: [rank_categories_sales, delivered, '2018-08-01', '2018-09-01', SP, 4]
+  dims-01/1/query: [rank_state_category_filtered, delivered, '2018-07-01', '2018-08-01', SP, RJ, 8]
+  dims-02/1/query: [rank_seller_category_orders, delivered, '2018-06-01', '2018-07-01', MG, 5]
+  dims-03/1/query: [rank_triple_aov, delivered, '2018-07-01', '2018-08-01', 3]
+  dims-04/1/query: [rank_category_state, delivered, '2018-05-01', '2018-06-01', 6]
+  turn-01/1/query: [state_sales, delivered, '2018-07-01', '2018-08-01', SP]
+  turn-01/2/query: [rank_categories_sales, delivered, '2018-07-01', '2018-08-01', SP, 3]
+  turn-02/1/query: [state_sales, delivered, '2018-07-01', '2018-08-01', SP]
+  turn-02/2/query: [state_sales, delivered, '2018-07-01', '2018-08-01', RJ]
+  turn-02/3/query: [state_sales, delivered, '2018-06-01', '2018-07-01', RJ]
+  turn-03/1/query: [state_orders, delivered, '2018-06-01', '2018-07-01', SP]
+  turn-03/2/query: [state_orders, delivered, '2018-07-01', '2018-08-01', SP]
+  turn-04/1/query: [state_aov, delivered, '2018-08-01', '2018-09-01', RJ]
+  turn-04/3/query: [rank_categories_aov, delivered, '2018-08-01', '2018-09-01', RJ, 3]
+  compare-01/1/baseline_total: [total_sales, delivered, '2018-06-01', '2018-07-01']
+  compare-01/1/current_total: [total_sales, delivered, '2018-07-01', '2018-08-01']
+  compare-02/1/baseline_total: [state_orders, delivered, '2018-06-01', '2018-07-01', SP]
+  compare-02/1/current_total: [state_orders, delivered, '2018-07-01', '2018-08-01', SP]
+  compare-03/1/baseline_total: [state_aov, delivered, '2018-05-01', '2018-06-01', RJ]
+  compare-03/1/current_total: [state_aov, delivered, '2018-06-01', '2018-07-01', RJ]
+  compare-04/1/baseline_total: [state_sales, delivered, '2018-07-01', '2018-08-01', MG]
+  compare-04/1/current_total: [state_sales, delivered, '2018-08-01', '2018-09-01', MG]
+  contrib-01/1/baseline_total: [state_sales, delivered, '2018-06-01', '2018-07-01', SP]
+  contrib-01/1/baseline_groups: [category_totals, delivered, '2018-06-01', '2018-07-01', SP]
+  contrib-01/1/current_total: [state_sales, delivered, '2018-07-01', '2018-08-01', SP]
+  contrib-01/1/current_groups: [category_totals, delivered, '2018-07-01', '2018-08-01', SP]
+  contrib-02/1/baseline_total: [total_orders, delivered, '2018-06-01', '2018-07-01']
+  contrib-02/1/baseline_groups: [state_counts, delivered, '2018-06-01', '2018-07-01']
+  contrib-02/1/current_total: [total_orders, delivered, '2018-07-01', '2018-08-01']
+  contrib-02/1/current_groups: [state_counts, delivered, '2018-07-01', '2018-08-01']
+  contrib-03/1/baseline_total: [state_aov, delivered, '2018-06-01', '2018-07-01', SP]
+  contrib-03/1/current_total: [state_aov, delivered, '2018-07-01', '2018-08-01', SP]
+  contrib-04/1/baseline_total: [total_sales, delivered, '2018-07-01', '2018-08-01']
+  contrib-04/1/baseline_groups: [state_totals, delivered, '2018-07-01', '2018-08-01']
+  contrib-04/1/current_total: [total_sales, delivered, '2018-08-01', '2018-09-01']
+  contrib-04/1/current_groups: [state_totals, delivered, '2018-08-01', '2018-09-01']

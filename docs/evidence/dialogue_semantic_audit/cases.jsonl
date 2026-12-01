@@ -1,0 +1,24 @@
+{"id":"D01","group":"pending","turns":[{"q":"查询各个州的销售额","status":"needs_clarification"},{"q":"2018年8月","status":"completed","dimension":"customer_state","period":"2018-08"}]}
+{"id":"D02","group":"pending","turns":[{"q":"查询八月各州的销售额","status":"needs_clarification"},{"q":"2018年的","status":"completed","dimension":"customer_state","period":"2018-08"}]}
+{"id":"D03","group":"pending","turns":[{"q":"SP 州的销售额是多少？","status":"needs_clarification"},{"q":"所有年份的","status":"completed","state":"SP"}]}
+{"id":"D04","group":"pending","turns":[{"q":"查询 2018 年 7 月各州销售额","status":"completed","dimension":"customer_state","period":"2018-07"},{"q":"2018 年 8 月","status":"completed","dimension":"customer_state","period":"2018-08"}]}
+{"id":"D05","group":"pending","turns":[{"q":"查询各州销售额","status":"needs_clarification"},{"q":"八月","status":"needs_clarification","answer_contains":"哪一年"},{"q":"2018年的","status":"completed","dimension":"customer_state","period":"2018-08"}]}
+{"id":"D06","group":"inheritance","turns":[{"q":"2018 年 7 月各州的销售额","status":"completed","dimension":"customer_state","period":"2018-07"},{"q":"只看前五名","status":"completed","dimension":"customer_state","period":"2018-07","rows":5},{"q":"换成 2018 年 8 月，其他条件不变","status":"completed","dimension":"customer_state","period":"2018-08","rows":5}]}
+{"id":"D07","group":"inheritance","turns":[{"q":"2018 年 7 月 SP 州的商品销售额","status":"completed","state":"SP","period":"2018-07"},{"q":"换成已送达订单数","status":"completed","state":"SP","period":"2018-07","metric":"completed_order_count"}]}
+{"id":"D08","group":"inheritance","turns":[{"q":"2018 年 7 月 SP 州的商品销售额","status":"completed","period":"2018-07","state":"SP"},{"q":"2018 年 8 月全国销售额是多少？","status":"completed","period":"2018-08","no_filters":true}]}
+{"id":"D09","group":"inheritance","turns":[{"q":"2018 年 7 月各州商品销售额","status":"completed","dimension":"customer_state","period":"2018-07"},{"q":"重新开始","status":"completed","no_sql":true},{"q":"只看前五名","status":"needs_clarification"}]}
+{"id":"D10","group":"isolation","turns":[{"q":"2018 年 7 月 SP 州的销售额","status":"completed","period":"2018-07"},{"q":"只看前五名","fresh_session":true,"status":"needs_clarification"}]}
+{"id":"S01","group":"state_paraphrase","turns":[{"q":"查询 2018 年 7 月各州的商品销售额","status":"completed","dimension":"customer_state","period":"2018-07"}]}
+{"id":"S02","group":"state_paraphrase","turns":[{"q":"2018 年 7 月各个州的销售额","status":"completed","dimension":"customer_state","period":"2018-07"}]}
+{"id":"S03","group":"state_paraphrase","turns":[{"q":"把每一个买家州卖了多少钱列出来，查 2018 年 7 月","status":"completed","dimension":"customer_state","period":"2018-07"}]}
+{"id":"S04","group":"state_paraphrase","turns":[{"q":"2018 年 7 月按州给我拉一份销售金额","status":"completed","dimension":"customer_state","period":"2018-07"}]}
+{"id":"S05","group":"state_paraphrase","turns":[{"q":"2018 年 7 月州与州分别卖了多少钱？","status":"completed","dimension":"customer_state","period":"2018-07"}]}
+{"id":"S06","group":"month_paraphrase","turns":[{"q":"查询 2018 年按月汇总商品销售额","status":"completed","dimension":"order_month","period":"2018"}]}
+{"id":"S07","group":"month_paraphrase","turns":[{"q":"查询2018年各个月的销售额","status":"completed","dimension":"order_month","period":"2018"}]}
+{"id":"S08","group":"month_paraphrase","turns":[{"q":"2018 年每个月卖了多少钱？","status":"completed","dimension":"order_month","period":"2018"}]}
+{"id":"S09","group":"month_paraphrase","turns":[{"q":"2018 年逐月列出商品销售额","status":"completed","dimension":"order_month","period":"2018"}]}
+{"id":"S10","group":"scope_boundary","turns":[{"q":"2018 年 7 月全国商品销售总额","status":"completed","dimension":null,"period":"2018-07","no_filters":true}]}
+{"id":"S11","group":"scope_boundary","turns":[{"q":"2018 年 7 月按渠道拆分商品销售额","status":"needs_clarification"}]}
+{"id":"S12","group":"scope_boundary","turns":[{"q":"2018 年 7 月各个商品的销售额","status":"needs_clarification"}]}
+{"id":"S13","group":"category_paraphrase","turns":[{"q":"2018 年 7 月每个商品类别卖了多少钱","status":"completed","dimension":"product_category","period":"2018-07"}]}
+{"id":"S14","group":"category_paraphrase","turns":[{"q":"2018 年 7 月各品类的销售额","status":"completed","dimension":"product_category","period":"2018-07"}]}

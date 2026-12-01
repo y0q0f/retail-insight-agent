@@ -1,0 +1,15 @@
+metric_id: sold_item_count
+display_name: 已售商品件数
+description: 按下单时间统计已送达订单包含的商品明细行数（件数）。
+compiler_key: count_order_items
+source_model: dwd.fact_order_items
+time_column: order_purchase_timestamp
+default_filters: {order_status: delivered}
+allowed_dimensions: [customer_state, seller_state, product_category, seller_id]
+contribution_dimensions: [customer_state, seller_state, product_category, seller_id]
+related_models: {}
+unit: items
+caveats: [按订单商品行计数, 日期采用左闭右开区间]
+aliases: [已售商品件数, 已售商品数, 已售商品数量, 商品件数, 销售件数, 售出商品件数, 售出商品数, 卖出商品件数, 卖出商品数, 商品销量, 卖出件数, items sold]
+version: 1
+sources: [docs/project-plan/11_DATASET_AND_DATA_CONTRACT.md, docs/data_dictionary.md]

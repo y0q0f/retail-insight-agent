@@ -1,0 +1,15 @@
+metric_id: freight_ratio
+display_name: 运费占比
+description: 已送达订单的物流费用占含运总成交额的比例。
+compiler_key: freight_share_of_gmv
+source_model: dwd.fact_order_items
+time_column: order_purchase_timestamp
+default_filters: {order_status: delivered}
+allowed_dimensions: [customer_state, seller_state, product_category, seller_id]
+contribution_dimensions: []
+related_models: {}
+unit: ratio
+caveats: [零分母返回 NULL, 分组比例不可直接相加]
+aliases: [运费占比, 物流费率, 运费比例]
+version: 1
+sources: [docs/project-plan/11_DATASET_AND_DATA_CONTRACT.md, docs/data_dictionary.md]

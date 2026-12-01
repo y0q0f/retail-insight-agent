@@ -1,0 +1,19 @@
+# Reviewed ODS SQL fragments. This language is independent of Agent planning.
+from: |
+  FROM ods.orders o
+  JOIN ods.order_items line ON line.order_id = o.order_id
+  JOIN ods.customers buyer ON buyer.customer_id = o.customer_id
+  JOIN ods.products product ON product.product_id = line.product_id
+  JOIN ods.sellers seller ON seller.seller_id = line.seller_id
+  LEFT JOIN ods.category_translation translation
+    ON translation.product_category_name = product.product_category_name
+where: "o.order_status = ? AND o.order_purchase_timestamp >= CAST(? AS TIMESTAMP) AND o.order_purchase_timestamp < CAST(? AS TIMESTAMP)"
+status: delivered
+metrics:
+  item_sales_amount: "SUM(line.price)"
+  completed_order_count: "COUNT(DISTINCT o.order_id)"
+  item_sales_aov: "SUM(line.price) / NULLIF(COUNT(DISTINCT o.order_id), 0)"
+dimensions:
+  customer_state: "COALESCE(buyer.customer_state, 'UNKNOWN')"
+  product_category: "COALESCE(translation.product_category_name_english, 'UNKNOWN')"
+  seller_id: "seller.seller_id"
